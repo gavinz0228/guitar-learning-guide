@@ -913,3 +913,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid #
 .btn.btn-primary { color:#fff; }
 .filter-tab.active { color:#fff; }
 .footer a { color:inherit;text-underline-offset:3px; }
+
+/* Compact, readable filter chips and solid primary actions. */
+.btn.btn-primary { background:#ba4829; border-color:#ba4829; border-radius:12px; box-shadow:0 5px 16px #b6492926; color:white; }
+.btn.btn-primary:hover { background:#9f3921; border-color:#9f3921; box-shadow:0 7px 18px #b6492933; }
+.btn:disabled { opacity:.55; cursor:not-allowed; transform:none; }
+.filter-tab { white-space:nowrap; flex:0 0 auto; }
+.filter-tab.active { background:#ba4829; color:white; }
+@media(max-width:768px) {
+  .filter-tabs { flex-wrap:wrap; overflow:visible; justify-content:flex-start; border-radius:18px; gap:.35rem; padding:.65rem; }
+  .filter-tab { padding:.5rem .75rem; min-height:40px; font-size:.83rem; border-radius:12px; }
+}
