@@ -7,7 +7,7 @@
   <title>吉他音阶指板图：五声音阶与常用音阶｜拾音吉他课</title>
   <link rel="canonical" href="https://guitar.chord.cafe/scales">
   <meta name="description" content="看图学吉他音阶：浏览常用的大小调五声音阶、自然小调和和声小调，在指板图上找到每个音的位置。点播放听音阶，再跟着指板图练习。">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=14">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
@@ -171,6 +171,7 @@
         padding: 0 1rem;
       }
     }
+  .scale-detail-link{margin-left:auto;font-size:.88rem;font-weight:700;color:#a74124;text-decoration:none}.scale-detail-link:hover{text-decoration:underline}.fretboard-note{font-size:.72rem;color:var(--text-muted);margin-top:.8rem}.audio-controls{flex-wrap:wrap;gap:.6rem}
   </style>
 </head>
 <body>
@@ -206,14 +207,16 @@
     <p>&copy; 2026 吉他学习指南. All rights reserved. 🎸</p>
   </footer>
 
-  <script src="js/nav.js?v=9"></script>
+  <script src="js/nav.js?v=10"></script>
   <script src="js/fretboard-renderer.js?v=5"></script>
+  <script src="/js/scale-math.js?v=1"></script>
   <script>
     (function() {
       var grid = document.getElementById('scalesGrid');
       var filterTabs = document.getElementById('filterTabs');
       var currentFilter = 'all';
       var audioCtx = null;
+      var activeOscillators = [];
 
       // Scale data - organized by type
       var scalesData = [
@@ -225,21 +228,7 @@
           type: 'pentatonic',
           typeName: '五声音阶',
           notes: ['A', 'C', 'D', 'E', 'G'],
-          intervals: ['1', '♭3', '4', '5', '♭7'],
-          pattern: [
-            {string: 0, fret: 5, label: 'R', color: '#e63946'},
-            {string: 0, fret: 8, label: '♭3', color: '#457b9d'},
-            {string: 1, fret: 5, label: '4', color: '#2ec4b6'},
-            {string: 1, fret: 7, label: '5', color: '#ff9f1c'},
-            {string: 2, fret: 5, label: '♭7', color: '#7b2cbf'},
-            {string: 2, fret: 7, label: 'R', color: '#e63946'},
-            {string: 3, fret: 5, label: '4', color: '#2ec4b6'},
-            {string: 3, fret: 7, label: '5', color: '#ff9f1c'},
-            {string: 4, fret: 5, label: '♭7', color: '#7b2cbf'},
-            {string: 4, fret: 8, label: 'R', color: '#e63946'},
-            {string: 5, fret: 5, label: '4', color: '#2ec4b6'},
-            {string: 5, fret: 8, label: '5', color: '#ff9f1c'}
-          ]
+          intervals: ['1', '♭3', '4', '5', '♭7']
         },
         {
           id: 'pentatonic-major',
@@ -248,18 +237,7 @@
           type: 'pentatonic',
           typeName: '五声音阶',
           notes: ['C', 'D', 'E', 'G', 'A'],
-          intervals: ['1', '2', '3', '5', '6'],
-          pattern: [
-            {string: 0, fret: 8, label: '5', color: '#ff9f1c'},
-            {string: 1, fret: 3, label: '1', color: '#e63946'},
-            {string: 1, fret: 5, label: '2', color: '#457b9d'},
-            {string: 1, fret: 7, label: '3', color: '#2ec4b6'},
-            {string: 2, fret: 5, label: '5', color: '#ff9f1c'},
-            {string: 3, fret: 5, label: '6', color: '#7b2cbf'},
-            {string: 4, fret: 5, label: '3', color: '#2ec4b6'},
-            {string: 4, fret: 8, label: '5', color: '#ff9f1c'},
-            {string: 5, fret: 8, label: '6', color: '#7b2cbf'}
-          ]
+          intervals: ['1', '2', '3', '5', '6']
         },
         {
           id: 'pentatonic-e-minor',
@@ -268,21 +246,7 @@
           type: 'pentatonic',
           typeName: '五声音阶',
           notes: ['E', 'G', 'A', 'B', 'D'],
-          intervals: ['1', '♭3', '4', '5', '♭7'],
-          pattern: [
-            {string: 0, fret: 0, label: '1', color: '#e63946'},
-            {string: 0, fret: 3, label: '♭3', color: '#457b9d'},
-            {string: 1, fret: 0, label: '4', color: '#2ec4b6'},
-            {string: 1, fret: 2, label: '5', color: '#ff9f1c'},
-            {string: 2, fret: 0, label: '♭7', color: '#7b2cbf'},
-            {string: 2, fret: 2, label: '1', color: '#e63946'},
-            {string: 3, fret: 0, label: '4', color: '#2ec4b6'},
-            {string: 3, fret: 2, label: '5', color: '#ff9f1c'},
-            {string: 4, fret: 0, label: '♭7', color: '#7b2cbf'},
-            {string: 4, fret: 3, label: '1', color: '#e63946'},
-            {string: 5, fret: 0, label: '4', color: '#2ec4b6'},
-            {string: 5, fret: 3, label: '5', color: '#ff9f1c'}
-          ]
+          intervals: ['1', '♭3', '4', '5', '♭7']
         },
         // 大调音阶
         {
@@ -292,23 +256,7 @@
           type: 'major',
           typeName: '大调音阶',
           notes: ['C', 'D', 'E', 'F', 'G', 'A', 'B'],
-          intervals: ['1', '2', '3', '4', '5', '6', '7'],
-          pattern: [
-            {string: 0, fret: 8, label: '1', color: '#e63946'},
-            {string: 0, fret: 10, label: '2', color: '#457b9d'},
-            {string: 0, fret: 12, label: '3', color: '#2ec4b6'},
-            {string: 1, fret: 8, label: '4', color: '#ff9f1c'},
-            {string: 1, fret: 10, label: '5', color: '#e63946'},
-            {string: 2, fret: 9, label: '6', color: '#7b2cbf'},
-            {string: 2, fret: 10, label: '7', color: '#2ec4b6'},
-            {string: 2, fret: 12, label: '1', color: '#e63946'},
-            {string: 3, fret: 10, label: '2', color: '#457b9d'},
-            {string: 3, fret: 12, label: '3', color: '#2ec4b6'},
-            {string: 4, fret: 10, label: '4', color: '#ff9f1c'},
-            {string: 4, fret: 12, label: '5', color: '#e63946'},
-            {string: 4, fret: 13, label: '6', color: '#7b2cbf'},
-            {string: 5, fret: 12, label: '1', color: '#e63946'}
-          ]
+          intervals: ['1', '2', '3', '4', '5', '6', '7']
         },
         {
           id: 'lydian',
@@ -317,18 +265,7 @@
           type: 'major',
           typeName: '大调音阶',
           notes: ['C', 'D', 'E', 'F#', 'G', 'A', 'B'],
-          intervals: ['1', '2', '3', '#4', '5', '6', '7'],
-          pattern: [
-            {string: 0, fret: 8, label: '1', color: '#e63946'},
-            {string: 0, fret: 10, label: '2', color: '#457b9d'},
-            {string: 0, fret: 12, label: '3', color: '#2ec4b6'},
-            {string: 1, fret: 9, label: '#4', color: '#ff9f1c'},
-            {string: 1, fret: 10, label: '5', color: '#e63946'},
-            {string: 2, fret: 9, label: '6', color: '#7b2cbf'},
-            {string: 2, fret: 12, label: '7', color: '#2ec4b6'},
-            {string: 3, fret: 10, label: '1', color: '#e63946'},
-            {string: 3, fret: 12, label: '2', color: '#457b9d'}
-          ]
+          intervals: ['1', '2', '3', '#4', '5', '6', '7']
         },
         {
           id: 'mixolydian',
@@ -337,17 +274,7 @@
           type: 'major',
           typeName: '大调音阶',
           notes: ['G', 'A', 'B', 'C', 'D', 'E', 'F'],
-          intervals: ['1', '2', '3', '4', '5', '6', '♭7'],
-          pattern: [
-            {string: 0, fret: 3, label: '1', color: '#e63946'},
-            {string: 0, fret: 5, label: '2', color: '#457b9d'},
-            {string: 0, fret: 7, label: '3', color: '#2ec4b6'},
-            {string: 1, fret: 3, label: '4', color: '#ff9f1c'},
-            {string: 1, fret: 5, label: '5', color: '#e63946'},
-            {string: 2, fret: 4, label: '6', color: '#7b2cbf'},
-            {string: 2, fret: 5, label: '♭7', color: '#9b59b6'},
-            {string: 2, fret: 7, label: '1', color: '#e63946'}
-          ]
+          intervals: ['1', '2', '3', '4', '5', '6', '♭7']
         },
         // 小调音阶
         {
@@ -357,17 +284,7 @@
           type: 'minor',
           typeName: '小调音阶',
           notes: ['A', 'B', 'C', 'D', 'E', 'F', 'G'],
-          intervals: ['1', '2', '♭3', '4', '5', '♭6', '♭7'],
-          pattern: [
-            {string: 0, fret: 5, label: '1', color: '#e63946'},
-            {string: 0, fret: 7, label: '2', color: '#457b9d'},
-            {string: 0, fret: 8, label: '♭3', color: '#457b9d'},
-            {string: 1, fret: 5, label: '4', color: '#2ec4b6'},
-            {string: 1, fret: 7, label: '5', color: '#e63946'},
-            {string: 2, fret: 5, label: '♭6', color: '#9b59b6'},
-            {string: 2, fret: 7, label: '♭7', color: '#7b2cbf'},
-            {string: 2, fret: 8, label: '1', color: '#e63946'}
-          ]
+          intervals: ['1', '2', '♭3', '4', '5', '♭6', '♭7']
         },
         {
           id: 'harmonic-minor',
@@ -376,17 +293,7 @@
           type: 'minor',
           typeName: '小调音阶',
           notes: ['A', 'B', 'C', 'D', 'E', 'F', 'G#'],
-          intervals: ['1', '2', '♭3', '4', '5', '♭6', '7'],
-          pattern: [
-            {string: 0, fret: 5, label: '1', color: '#e63946'},
-            {string: 0, fret: 7, label: '2', color: '#457b9d'},
-            {string: 0, fret: 8, label: '♭3', color: '#457b9d'},
-            {string: 1, fret: 5, label: '4', color: '#2ec4b6'},
-            {string: 1, fret: 7, label: '5', color: '#e63946'},
-            {string: 2, fret: 5, label: '♭6', color: '#9b59b6'},
-            {string: 2, fret: 8, label: '7', color: '#2ec4b6'},
-            {string: 2, fret: 9, label: '1', color: '#e63946'}
-          ]
+          intervals: ['1', '2', '♭3', '4', '5', '♭6', '7']
         },
         {
           id: 'melodic-minor',
@@ -395,17 +302,7 @@
           type: 'minor',
           typeName: '小调音阶',
           notes: ['A', 'B', 'C', 'D', 'E', 'F#', 'G#'],
-          intervals: ['1', '2', '♭3', '4', '5', '6', '7'],
-          pattern: [
-            {string: 0, fret: 5, label: '1', color: '#e63946'},
-            {string: 0, fret: 7, label: '2', color: '#457b9d'},
-            {string: 0, fret: 8, label: '♭3', color: '#457b9d'},
-            {string: 1, fret: 5, label: '4', color: '#2ec4b6'},
-            {string: 1, fret: 7, label: '5', color: '#e63946'},
-            {string: 2, fret: 6, label: '6', color: '#7b2cbf'},
-            {string: 2, fret: 8, label: '7', color: '#2ec4b6'},
-            {string: 2, fret: 9, label: '1', color: '#e63946'}
-          ]
+          intervals: ['1', '2', '♭3', '4', '5', '6', '7']
         },
         {
           id: 'dorian',
@@ -414,17 +311,7 @@
           type: 'minor',
           typeName: '小调音阶',
           notes: ['D', 'E', 'F', 'G', 'A', 'B', 'C'],
-          intervals: ['1', '2', '♭3', '4', '5', '6', '♭7'],
-          pattern: [
-            {string: 0, fret: 10, label: '1', color: '#e63946'},
-            {string: 0, fret: 12, label: '2', color: '#457b9d'},
-            {string: 0, fret: 13, label: '♭3', color: '#457b9d'},
-            {string: 1, fret: 10, label: '4', color: '#2ec4b6'},
-            {string: 1, fret: 12, label: '5', color: '#e63946'},
-            {string: 2, fret: 10, label: '6', color: '#7b2cbf'},
-            {string: 2, fret: 12, label: '♭7', color: '#9b59b6'},
-            {string: 3, fret: 10, label: '1', color: '#e63946'}
-          ]
+          intervals: ['1', '2', '♭3', '4', '5', '6', '♭7']
         },
         // 蓝调音阶
         {
@@ -434,16 +321,7 @@
           type: 'blues',
           typeName: '蓝调音阶',
           notes: ['A', 'C', 'D', 'D#', 'E', 'G'],
-          intervals: ['1', '♭3', '4', '#4', '5', '♭7'],
-          pattern: [
-            {string: 0, fret: 5, label: '1', color: '#e63946'},
-            {string: 0, fret: 8, label: '♭3', color: '#457b9d'},
-            {string: 1, fret: 5, label: '4', color: '#2ec4b6'},
-            {string: 1, fret: 6, label: '#4', color: '#ff9f1c'},
-            {string: 1, fret: 7, label: '5', color: '#ff9f1c'},
-            {string: 2, fret: 5, label: '♭7', color: '#7b2cbf'},
-            {string: 2, fret: 8, label: '1', color: '#e63946'}
-          ]
+          intervals: ['1', '♭3', '4', '#4', '5', '♭7']
         },
         {
           id: 'major-blues',
@@ -452,15 +330,7 @@
           type: 'blues',
           typeName: '蓝调音阶',
           notes: ['C', 'D', 'Eb', 'E', 'G', 'A'],
-          intervals: ['1', '2', '♭3', '3', '5', '6'],
-          pattern: [
-            {string: 0, fret: 8, label: '1', color: '#e63946'},
-            {string: 0, fret: 10, label: '2', color: '#457b9d'},
-            {string: 0, fret: 11, label: '♭3', color: '#457b9d'},
-            {string: 0, fret: 12, label: '3', color: '#2ec4b6'},
-            {string: 1, fret: 10, label: '5', color: '#ff9f1c'},
-            {string: 2, fret: 9, label: '6', color: '#7b2cbf'}
-          ]
+          intervals: ['1', '2', '♭3', '3', '5', '6']
         },
         // 其他音阶
         {
@@ -470,16 +340,7 @@
           type: 'other',
           typeName: '其他音阶',
           notes: ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'],
-          intervals: ['1', '♯1', '2', '♯2', '3', '4', '♯4', '5', '♯5', '6', '♯6', '7'],
-          pattern: [
-            {string: 0, fret: 8, label: 'C', color: '#e63946'},
-            {string: 0, fret: 9, label: 'C#', color: '#457b9d'},
-            {string: 0, fret: 10, label: 'D', color: '#457b9d'},
-            {string: 0, fret: 11, label: 'D#', color: '#457b9d'},
-            {string: 0, fret: 12, label: 'E', color: '#2ec4b6'},
-            {string: 1, fret: 8, label: 'F', color: '#ff9f1c'},
-            {string: 1, fret: 9, label: 'F#', color: '#ff9f1c'}
-          ]
+          intervals: ['1', '♯1', '2', '♯2', '3', '4', '♯4', '5', '♯5', '6', '♯6', '7']
         },
         {
           id: 'whole-tone',
@@ -488,15 +349,7 @@
           type: 'other',
           typeName: '其他音阶',
           notes: ['C', 'D', 'E', 'F#', 'G#', 'A#'],
-          intervals: ['1', '2', '3', '#4', '#5', '♭7'],
-          pattern: [
-            {string: 0, fret: 8, label: '1', color: '#e63946'},
-            {string: 0, fret: 10, label: '2', color: '#457b9d'},
-            {string: 0, fret: 12, label: '3', color: '#2ec4b6'},
-            {string: 1, fret: 9, label: '#4', color: '#ff9f1c'},
-            {string: 1, fret: 11, label: '#5', color: '#e63946'},
-            {string: 2, fret: 10, label: '♭7', color: '#7b2cbf'}
-          ]
+          intervals: ['1', '2', '3', '#4', '#5', '♭7']
         },
         {
           id: 'diminished',
@@ -505,15 +358,79 @@
           type: 'other',
           typeName: '其他音阶',
           notes: ['C', 'D', 'Eb', 'F', 'Gb', 'Ab', 'A', 'B'],
-          intervals: ['1', '2', '♭3', '4', '♭5', '♭6', '6', '7'],
-          pattern: [
-            {string: 0, fret: 8, label: '1', color: '#e63946'},
-            {string: 0, fret: 10, label: '2', color: '#457b9d'},
-            {string: 0, fret: 11, label: '♭3', color: '#457b9d'},
-            {string: 0, fret: 13, label: '4', color: '#2ec4b6'},
-            {string: 1, fret: 9, label: '♭5', color: '#ff9f1c'},
-            {string: 1, fret: 11, label: '♭6', color: '#7b2cbf'}
-          ]
+          intervals: ['1', '2', '♭3', '4', '♭5', '♭6', '6', '7']
+        },
+        {
+          id: 'g-major',
+          name: 'G 大调音阶',
+          enName: 'G Major Scale',
+          type: 'major',
+          typeName: '大调音阶',
+          notes: ['G', 'A', 'B', 'C', 'D', 'E', 'F#'],
+          intervals: ['1', '2', '3', '4', '5', '6', '7']
+        },
+        {
+          id: 'd-major',
+          name: 'D 大调音阶',
+          enName: 'D Major Scale',
+          type: 'major',
+          typeName: '大调音阶',
+          notes: ['D', 'E', 'F#', 'G', 'A', 'B', 'C#'],
+          intervals: ['1', '2', '3', '4', '5', '6', '7']
+        },
+        {
+          id: 'a-major',
+          name: 'A 大调音阶',
+          enName: 'A Major Scale',
+          type: 'major',
+          typeName: '大调音阶',
+          notes: ['A', 'B', 'C#', 'D', 'E', 'F#', 'G#'],
+          intervals: ['1', '2', '3', '4', '5', '6', '7']
+        },
+        {
+          id: 'e-major',
+          name: 'E 大调音阶',
+          enName: 'E Major Scale',
+          type: 'major',
+          typeName: '大调音阶',
+          notes: ['E', 'F#', 'G#', 'A', 'B', 'C#', 'D#'],
+          intervals: ['1', '2', '3', '4', '5', '6', '7']
+        },
+        {
+          id: 'f-major',
+          name: 'F 大调音阶',
+          enName: 'F Major Scale',
+          type: 'major',
+          typeName: '大调音阶',
+          notes: ['F', 'G', 'A', 'Bb', 'C', 'D', 'E'],
+          intervals: ['1', '2', '3', '4', '5', '6', '7']
+        },
+        {
+          id: 'e-natural-minor',
+          name: 'E 自然小调音阶',
+          enName: 'E Natural Minor',
+          type: 'minor',
+          typeName: '小调音阶',
+          notes: ['E', 'F#', 'G', 'A', 'B', 'C', 'D'],
+          intervals: ['1', '2', '♭3', '4', '5', '♭6', '♭7']
+        },
+        {
+          id: 'd-natural-minor',
+          name: 'D 自然小调音阶',
+          enName: 'D Natural Minor',
+          type: 'minor',
+          typeName: '小调音阶',
+          notes: ['D', 'E', 'F', 'G', 'A', 'Bb', 'C'],
+          intervals: ['1', '2', '♭3', '4', '5', '♭6', '♭7']
+        },
+        {
+          id: 'g-major-pentatonic',
+          name: 'G 大调五声音阶',
+          enName: 'G Major Pentatonic',
+          type: 'pentatonic',
+          typeName: '五声音阶',
+          notes: ['G', 'A', 'B', 'D', 'E'],
+          intervals: ['1', '2', '3', '5', '6']
         }
       ];
 
@@ -546,10 +463,8 @@
                  escapeHtml(note) + ' <small>' + escapeHtml(scale.intervals[i]) + '</small></span>';
         }).join('');
 
-        var fretboardHtml = '';
-        if (scale.pattern && scale.pattern.length > 0) {
-          fretboardHtml = '<div class="fretboard-container" id="fretboard-' + index + '"></div>';
-        }
+        var pattern = GuitarScaleMath.fretboardPositions(scale.notes, scale.intervals, 0, 6);
+        var fretboardHtml = '<p class="fretboard-note">0–5 品音级分布（根音 1 用橙红色标记）</p><div class="fretboard-container" id="fretboard-' + index + '"></div>';
 
         card.innerHTML = 
           '<div class="scale-header">' +
@@ -566,21 +481,22 @@
             '<div class="scale-notes">' + notesHtml + '</div>' +
             fretboardHtml +
             '<div class="audio-controls">' +
-              '<button class="play-btn" data-scale="' + index + '">▶</button>' +
-              '<span class="play-label">播放音阶</span>' +
+              '<button type="button" class="play-btn" aria-label="试听 ' + escapeHtml(scale.name) + '" data-scale="' + index + '">▶</button>' +
+              '<span class="play-label">播放上行八度</span>' +
+              '<a class="scale-detail-link" href="/scale/' + escapeHtml(scale.id) + '/">指法与练习 →</a>' +
             '</div>' +
           '</div>';
 
         // Render fretboard
-        if (scale.pattern && scale.pattern.length > 0) {
+        if (pattern.length > 0) {
           setTimeout(function() {
             var container = document.getElementById('fretboard-' + index);
             if (container && window.renderFretboard) {
               window.renderFretboard(container, {
                 numFrets: 6,
-                startFret: 3,
+                startFret: 0,
                 showLabels: true,
-                notes: scale.pattern,
+                notes: pattern,
                 width: container.offsetWidth,
                 height: 160
               });
@@ -617,38 +533,25 @@
           audioCtx.resume();
         }
 
-        var baseFreqs = {
-          'C': 261.63, 'C#': 277.18, 'Db': 277.18, 'D': 293.66, 'D#': 311.13, 'Eb': 311.13,
-          'E': 329.63, 'F': 349.23, 'F#': 369.99, 'Gb': 369.99, 'G': 392.00,
-          'G#': 415.30, 'Ab': 415.30, 'A': 440.00, 'A#': 466.16, 'Bb': 466.16, 'B': 493.88
-        };
-
-        scale.notes.forEach(function(note, i) {
-          setTimeout(function() {
-            var freq = baseFreqs[note];
-            if (!freq) {
-              // Try to find enharmonic equivalent
-              var enharmonics = {'C': 'B#', 'C#': 'Db', 'D': 'C##', 'D#': 'Eb', 'E': 'Fb', 'F': 'E#', 
-                                'F#': 'Gb', 'G': 'F##', 'G#': 'Ab', 'A': 'G##', 'A#': 'Bb', 'B': 'Cb'};
-              var enharmonic = Object.keys(enharmonics).find(function(k) { return enharmonics[k] === note; });
-              freq = baseFreqs[enharmonic] || 440;
-            }
-            
-            var osc = audioCtx.createOscillator();
-            var gain = audioCtx.createGain();
-            
-            osc.type = 'triangle';
-            osc.frequency.value = freq;
-            
-            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
-            
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.5);
-          }, i * 500);
+        var midis = GuitarScaleMath.scaleMidi(scale.notes, scale.intervals, 3);
+        var now = audioCtx.currentTime + 0.02;
+        // Stop an earlier preview when another scale is selected.
+        activeOscillators.forEach(function(osc) { try { osc.stop(); } catch (_) {} });
+        activeOscillators = [];
+        midis.forEach(function(midi, i) {
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          var t = now + i * 0.45;
+          osc.type = 'triangle';
+          osc.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(0.23, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + 0.41);
+          activeOscillators.push(osc);
         });
       }
 

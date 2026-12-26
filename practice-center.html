@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的练习 · 拾音吉他课</title><meta name="description" content="记录吉他练习时间、课程进度、和弦练习反馈，发现适合自己的曲谱。免费，无需注册。">
+<link rel="canonical" href="https://guitar.chord.cafe/practice-center"><link rel="stylesheet" href="/css/style.css?v=14"><link rel="stylesheet" href="/css/practice-center.css?v=1">
+</head>
+<body>
+<main class="practice-center">
+  <section class="center-hero">
+    <div><span class="center-eyebrow">你的吉他练习空间 · 无需注册</span><h1>每天一小步。<br><em>听得见的进步。</em></h1><p>从今天的练习目标开始。记录真实练习时间，找到下一步最需要巩固的和弦。</p></div>
+    <div class="next-card"><p class="center-eyebrow">接着学</p><strong id="continueTitle">14 天零基础课程</strong><p id="courseText">加载中…</p><progress id="courseProgress" value="0" max="14"></progress><a id="continueLink" class="btn btn-primary" href="/beginner">继续学习 →</a></div>
+  </section>
+  <div class="stat-grid" aria-label="练习统计">
+    <article class="stat"><span>今日练习</span><strong id="todayStat">0 秒</strong><small>今日已保存的有效练习时间</small></article>
+    <article class="stat"><span>累计练习</span><strong id="totalStat">0 秒</strong><small>来自本设备记录</small></article>
+    <article class="stat"><span>连续练习</span><strong id="streakStat">0 天</strong><small>有记录的连续天数</small></article>
+    <article class="stat"><span>我的和弦</span><strong id="masteredStat">0 个</strong><small>由你确认已掌握的和弦</small></article>
+  </div>
+  <nav class="center-jump" aria-label="练习中心快捷入口"><a href="#today-practice">今日练习</a><a href="#mastery">和弦表现</a><a href="#recommendations">为你推荐歌曲</a></nav>
+  <div class="center-grid" id="today-practice">
+    <section class="center-panel">
+      <div class="panel-heading"><div><span class="center-eyebrow">自己练也可以</span><h2>专注练习计时</h2></div><span class="tag">不计后台时间</span></div>
+      <div class="countdown" id="practiceTimer" aria-label="本次练习时长">00:00</div>
+      <label for="practiceKind">练习主题</label><select id="practiceKind" class="center-select"><option value="manual">自由练习</option><option value="metronome">节奏练习</option><option value="note-game">音名练习</option></select>
+      <div class="action-row"><button class="btn btn-primary" id="timerStart">▶ 开始练习</button><button class="btn" id="timerFinish" disabled>完成并保存</button><button class="btn" id="timerReset" disabled>清零</button></div>
+      <p class="help-text" id="timerStatus" role="status">开始后计时；切到后台自动暂停。</p>
+      <div class="quick-links"><a href="/trainer">🎯 和弦挑战 →</a><a href="/visual-lessons">👋 动画课堂 →</a><a href="/practice-tools">🥁 节拍练习 →</a></div>
+    </section>
+    <section class="center-panel">
+      <div class="panel-heading"><div><span class="center-eyebrow">练得比昨天更好</span><h2>最近 7 天</h2></div><span class="tag" id="weekTotal">0 秒</span></div>
+      <div class="week-chart" id="weekChart" aria-label="每日练习时长"></div>
+      <p class="help-text">有实际练习记录才计入统计；没有记录不代表当天没有弹琴。</p>
+      <h3 class="subheading">最近练习</h3><div id="recentList" class="recent-list"></div>
+    </section>
+  </div>
+  <section class="center-panel" id="mastery">
+    <div class="panel-heading"><div><span class="center-eyebrow">先慢慢练准</span><h2>和弦练习表现</h2></div><a class="btn" href="/trainer">开始和弦检测 →</a></div>
+    <p class="help-text">麦克风识别是音高成分估计，手动练习结果来自自评，不等同于技术掌握。你可以独立标记已经能够干净、流畅弹奏的和弦。</p>
+    <div class="chord-mastery-grid" id="masteryGrid"></div>
+    <p class="help-text" id="weakHint"></p>
+  </section>
+  <section class="center-panel song-panel">
+    <div class="panel-heading"><div><span class="center-eyebrow">从练习走向喜欢的歌</span><h2>为你挑选的曲目</h2></div><a href="https://chord.cafe/" class="btn">打开和弦间 ↗</a></div>
+    <p class="help-text">按你标记的和弦匹配入门曲目库。匹配仅参考本站简化练习版的和弦集合；和弦间不同版本可能出现额外和弦、不同调性。</p>
+    <div class="recommendation-grid" id="recommendations" aria-live="polite"><p>加载曲目…</p></div>
+  </section>
+  <footer class="center-footer"><p id="storageStatus">练习记录保存在当前浏览器，不会传到服务器。</p><a href="/beginner">入门课</a> · <a href="https://chord.cafe/">和弦间</a></footer>
+</main>
+<script src="/js/nav.js?v=10"></script><script src="/js/progress.js?v=1"></script><script src="/js/practice-center.js?v=1"></script>
+</body>
+</html>

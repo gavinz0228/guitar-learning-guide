@@ -7,7 +7,7 @@
   <title>练习工具 | 吉他学习指南</title>
   <link rel="canonical" href="https://guitar.chord.cafe/practice-tools">
   <meta name="description" content="节拍器、节奏型播放器和前三品音名小游戏，帮助吉他初学者稳定节奏并熟悉前三品音名。">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=14">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@500;700&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@
     <div class="page-header">
       <span class="section-tag">每日训练</span>
       <h1 class="page-title">练习<span>工具</span></h1>
-      <p class="section-desc">节拍器、节奏型播放器和前三品音名小游戏，帮助你把“知道”变成“弹得稳”。</p>
+      <p class="section-desc">节拍器、节奏型播放器和前三品音名小游戏，帮助你把“知道”变成“弹得稳”。</p><p><a href="/trainer">实时和弦挑战 →</a> · <a href="/practice-center">我的练习记录 →</a></p>
     </div>
 
     <main class="tools-container">
@@ -620,9 +620,10 @@
     <p>&copy; 2026 吉他学习指南. All rights reserved. 🎸</p>
   </footer>
 
-  <script src="js/nav.js?v=9"></script>
+  <script src="js/nav.js?v=10"></script>
   <script src="js/fretboard-renderer.js?v=5"></script>
   <script src="js/rhythm-engine.js?v=1"></script>
+  <script src="js/progress.js?v=1"></script>
   <script>
     (function() {
       'use strict';
@@ -638,6 +639,7 @@
 
       // ==================== Metronome + Rhythm Player ====================
       var bpm = 80;
+      var metronomeStartedAt = null;
       var isPlaying = false;
       var timerId = null;
       var tickIndex = 0;
@@ -726,6 +728,7 @@
 
       function startMetronome() {
         if (isPlaying) return;
+        metronomeStartedAt = performance.now();
         isPlaying = true;
         startBtn.textContent = '⏸ 停止';
         tickIndex = 0;
@@ -734,6 +737,11 @@
       }
 
       function stopMetronome() {
+        if(metronomeStartedAt !== null) {
+          var seconds = Math.floor(Math.max(0, performance.now() - metronomeStartedAt) / 1000);
+          if(seconds > 0) window.GuitarProgress?.recordSession({type:'metronome',seconds:seconds,mode:'manual'});
+          metronomeStartedAt = null;
+        }
         isPlaying = false;
         startBtn.textContent = '▶ 开始';
         if (timerId) window.clearInterval(timerId);
@@ -797,6 +805,8 @@
       var total = 0;
       var streak = 0;
       var answered = false;
+      var quizStarted = performance.now(), quizSeconds=0, quizAttempts=0, quizCorrect=0;
+      function saveQuiz(){if(quizAttempts){window.GuitarProgress?.recordSession({type:"note-game",seconds:Math.round(quizSeconds),attempts:quizAttempts,correct:quizCorrect,mode:"manual"});quizSeconds=0;quizAttempts=0;quizCorrect=0;}}
 
       var fretboard = document.getElementById('fretboardGame');
       var answers = document.getElementById('answerOptions');
@@ -870,6 +880,7 @@
 
       function makeQuestion() {
         answered = false;
+        quizStarted = performance.now();
         document.querySelectorAll('.answer-btn, .fret-button').forEach(function(el) {
           el.classList.remove('correct', 'wrong', 'highlight');
           if (el.classList.contains('fret-button')) el.textContent = '?';
@@ -902,6 +913,9 @@
       }
 
       function updateScore(isCorrect) {
+        quizAttempts += 1; if(isCorrect)quizCorrect += 1;
+        if(!isPlaying)quizSeconds += Math.min(30,Math.max(0,(performance.now()-quizStarted)/1000));
+        if(quizAttempts>=10)saveQuiz();
         total += 1;
         if (isCorrect) { correct += 1; streak += 1; }
         else { streak = 0; }
@@ -949,6 +963,8 @@
       renderFretboard();
       makeQuestion();
 
+      document.addEventListener('visibilitychange',function(){if(document.hidden){if(isPlaying)stopMetronome();saveQuiz();}else{quizStarted=performance.now();}});
+      window.addEventListener('pagehide',function(){if(isPlaying)stopMetronome();saveQuiz();});
       window.__practiceToolsTest = {
         noteAt: noteAt,
         setBpm: setBpm,

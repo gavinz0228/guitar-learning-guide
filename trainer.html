@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>吉他和弦转换训练｜实时识别与60秒挑战 · 拾音吉他课</title>
+<meta name="description" content="免费吉他和弦转换训练：选择两种常用和弦，跟随指法图练习，麦克风实时识别或手动确认，记录练习时间和转换次数。">
+<link rel="canonical" href="https://guitar.chord.cafe/trainer">
+<link rel="stylesheet" href="css/style.css?v=14">
+<style>
+.trainer-page{max-width:1060px;margin:auto;padding-bottom:4rem}
+.trainer-page .page-header{padding-top:1.25rem;margin-bottom:1.6rem}
+.trainer-page .section-desc{max-width:32rem;margin:.75rem auto;font-size:1rem}
+.trainer-shell{display:grid;gap:1.1rem;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);align-items:start}
+.trainer-card{background:#fffcf7;border:1px solid #e1d8c9;border-radius:22px;padding:clamp(1rem,3vw,1.75rem);box-shadow:0 16px 42px #6147290c;min-width:0}
+.trainer-card h2{font-size:1.15rem;font-weight:750;color:#382e25;line-height:1.4}
+.trainer-sub{font-size:.87rem;color:#746659;margin:.35rem 0 1rem;line-height:1.7}
+.trainer-step{display:flex;gap:.65rem;align-items:center;margin-bottom:.5rem}
+.trainer-step b{display:grid;place-items:center;width:1.9rem;height:1.9rem;background:#efe4d7;border-radius:50%;font-size:.8rem;color:#a94225}
+.trainer-pairs{display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin:1rem 0}
+.trainer-pairs label{display:block;font-size:.8rem;color:#695d50;font-weight:600}
+.trainer-select{background:#f5efe5;color:#362e26;border:1px solid #ded3c3;border-radius:12px;width:100%;min-height:46px;padding:.45rem .7rem;font:inherit;font-size:1.13rem;font-weight:700;margin-top:.2rem}
+.trainer-presets{display:flex;flex-wrap:wrap;gap:.45rem;margin:.5rem 0 1rem}
+.trainer-presets button,.duration-button{background:#f6f0e6;border:1px solid #e0d5c7;color:#4b4135;padding:.48rem .68rem;font:inherit;font-size:.82rem;border-radius:999px;min-height:38px;cursor:pointer}
+.trainer-presets button[aria-pressed=true],.duration-button[aria-pressed=true]{background:#fae5d8;border-color:#c65b37;color:#9f361b;font-weight:700}
+.trainer-modes{display:grid;gap:.6rem;margin:1rem 0}
+.trainer-modes .btn{display:block;width:100%;min-height:48px;white-space:normal;padding:.65rem;font-weight:700}
+.trainer-note{font-size:.78rem;color:#7a6d5d;line-height:1.65}
+.trainer-stage{position:relative;overflow:hidden}
+.trainer-stage::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#d06943,#dfb583,#839b76)}
+.trainer-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-bottom:1rem}
+.trainer-metric{min-width:0;background:#f2ece1;border-radius:13px;padding:.75rem .25rem;text-align:center}
+.trainer-metric span{display:block;font-size:.73rem;color:#746758;white-space:nowrap}
+.trainer-metric strong{display:block;color:#392c24;font:750 clamp(1.35rem,5vw,2rem)/1.2 system-ui;margin-top:.2rem;font-variant-numeric:tabular-nums}
+.trainer-timebar{height:6px;border-radius:999px;background:#e9dfd0;margin:.65rem 0 1.35rem;overflow:hidden}
+.trainer-timebar i{display:block;background:#cc603e;border-radius:999px;height:100%;width:100%;transition:width .3s}
+.trainer-flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:.4rem;text-align:center}
+.trainer-flow-current,.trainer-flow-next{min-width:0;border-radius:18px;padding:.85rem .3rem .45rem}
+.trainer-flow-current{background:#f8e7dc;border:2px solid #cf7252}
+.trainer-flow-next{background:#f3eee4;border:1px solid #dfd4c5}
+.trainer-flow-label{font-size:.75rem;color:#695c50;font-weight:750}
+.trainer-flow-current .trainer-flow-label{color:#9b3d25}
+.trainer-target{font-size:2rem;font-weight:800;line-height:1.1;color:#3c2f26;margin:.3rem 0}
+.trainer-diagram svg{display:block;max-width:100%;height:auto;margin:auto}
+.trainer-flow-arrow{color:#a8836a;font-size:1.4rem}
+.trainer-feedback{padding:1rem;background:#f4efe6;border:1px solid #e3d9ca;border-radius:15px;margin-top:1rem}
+.trainer-feedback-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.trainer-feedback strong{color:#46372a;font-size:1rem}
+.trainer-feedback p{color:#655748;font-size:.86rem;line-height:1.65;margin-top:.4rem}
+.trainer-pill{background:#e9e0d2;color:#665548;border-radius:999px;padding:.26rem .55rem;font-size:.76rem;font-weight:700}
+.trainer-feedback.good{background:#edf3e9;border-color:#c0d5b9}.trainer-feedback.good strong{color:#28634b}.trainer-feedback.good .trainer-pill{background:#d6e6d1;color:#215b43}
+.trainer-feedback.try{background:#fff1e3;border-color:#ebc7a6}.trainer-feedback.try strong{color:#954b24}
+.trainer-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin:1rem 0}
+.trainer-actions .btn{font-size:.85rem;min-height:44px;padding:.65rem;white-space:normal}
+.trainer-actions [hidden]{display:none}
+.trainer-result{padding:1rem;border:1px solid #c8d7c1;background:#f2f5ed;border-radius:15px;margin-top:1rem}
+.trainer-result strong{color:#315a3c}.trainer-result p{font-size:.88rem;color:#4b5b46;line-height:1.6;margin:.3rem 0 .6rem}
+.trainer-result .btn{font-size:.85rem}
+.trainer-tips{margin-top:1.2rem;line-height:1.75;font-size:.9rem;color:#645748}
+.trainer-tips h2{margin-bottom:.5rem}.trainer-tips ol{padding-left:1.4rem}.trainer-tips li{margin:.4rem 0}
+.trainer-tips a{color:#a63b23;font-weight:650}
+.trainer-note code{font:inherit}
+@media(max-width:720px){
+ .trainer-shell{grid-template-columns:minmax(0,1fr)}
+ .trainer-page .page-header{margin-bottom:.8rem;padding-top:.35rem}
+ .trainer-page .page-title{font-size:2.2rem}
+ .trainer-page .section-desc{font-size:.9rem;line-height:1.6}
+ .trainer-stage{scroll-margin-top:76px}
+ .trainer-card{border-radius:17px;padding:1rem}
+ .trainer-flow-current,.trainer-flow-next{padding:.65rem .2rem .25rem}
+ .trainer-metrics{margin-bottom:.4rem}
+ .trainer-diagram svg{height:125px;width:auto;max-width:100%}
+ .trainer-presets button,.duration-button{min-height:44px}
+}
+@media(prefers-reduced-motion:reduce){.trainer-timebar i{transition:none}}
+</style>
+</head>
+<body>
+<main class="page-content trainer-page">
+<header class="page-header"><span class="section-tag">从会按到会弹</span><h1 class="page-title">和弦<span>转换训练</span></h1><p class="section-desc">每次练好两种和弦，30、60 或 120 秒挑战。用麦克风实时识别，或者手动记录每次转换。</p></header>
+<div class="trainer-shell">
+<section class="trainer-card" aria-labelledby="trainer-setup-title">
+<div class="trainer-step"><b>01</b><h2 id="trainer-setup-title">选一组练习</h2></div>
+<p class="trainer-sub">刚开始先练 Em 和 Am，再尝试 C 与 G。</p>
+<div class="trainer-presets" aria-label="推荐组合">
+<button type="button" data-pair="Em,Am" aria-pressed="true">Em ↔ Am</button><button type="button" data-pair="C,G" aria-pressed="false">C ↔ G</button><button type="button" data-pair="G,D" aria-pressed="false">G ↔ D</button><button type="button" data-pair="Am,C" aria-pressed="false">Am ↔ C</button>
+</div>
+<div class="trainer-pairs"><label>起始和弦<select id="trainerFirst" class="trainer-select"><option>Em</option><option>Am</option><option>C</option><option>G</option><option>D</option><option>E</option><option>A</option><option>Dm</option><option>F</option><option>Bm</option></select></label>
+<label>下一个和弦<select id="trainerSecond" class="trainer-select"><option>Am</option><option>Em</option><option>C</option><option>G</option><option>D</option><option>E</option><option>A</option><option>Dm</option><option>F</option><option>Bm</option></select></label></div>
+<div class="trainer-step"><b>02</b><h2>挑战时间</h2></div>
+<div class="trainer-presets" aria-label="练习时长"><button type="button" class="duration-button" data-duration="30" aria-pressed="false">30 秒</button><button type="button" class="duration-button" data-duration="60" aria-pressed="true">60 秒</button><button type="button" class="duration-button" data-duration="120" aria-pressed="false">120 秒</button></div>
+<div class="trainer-step"><b>03</b><h2>开始训练</h2></div>
+<div class="trainer-modes"><button class="btn btn-primary" type="button" id="trainerMic" disabled>🎙 麦克风训练</button><button class="btn" type="button" id="trainerManual" disabled>手动练习</button></div>
+<p class="trainer-note" id="trainerModeHelp">麦克风仅在你启动练习后开启，声音实时在本机处理，不上传、不保存。如果不能使用麦克风，手动练习也可以计时和记录。</p>
+</section>
+<section class="trainer-card trainer-stage" aria-label="和弦转换挑战">
+<div class="trainer-metrics" aria-label="练习统计"><div class="trainer-metric"><span>剩余时间</span><strong id="trainerTime" role="timer">60s</strong></div><div class="trainer-metric"><span>完成和弦</span><strong id="trainerCount">0</strong></div><div class="trainer-metric"><span id="trainerRateLabel">识别通过率</span><strong id="trainerRate">—</strong></div></div>
+<div class="trainer-timebar" aria-hidden="true"><i id="trainerTimebar"></i></div>
+<p class="trainer-note" id="trainerTransitionStats" style="text-align:center;margin:-.65rem 0 .85rem">成功转换 0 次 · 平均 —</p>
+<div class="trainer-flow">
+  <div class="trainer-flow-current"><div class="trainer-flow-label">现在弹</div><div class="trainer-target" id="trainerTarget">Em</div><div class="trainer-diagram" id="trainerDiagram" aria-label="当前和弦指法图"></div></div>
+  <span class="trainer-flow-arrow" aria-hidden="true">→</span>
+  <div class="trainer-flow-next"><div class="trainer-flow-label">接下来</div><div class="trainer-target" id="trainerNext">Am</div><div class="trainer-diagram" id="trainerNextDiagram" aria-label="下一个和弦指法图"></div></div>
+</div>
+<div class="trainer-feedback" id="trainerFeedback" role="status" aria-live="polite" aria-atomic="true">
+<div class="trainer-feedback-head"><strong id="trainerFeedbackTitle">准备开始</strong><span class="trainer-pill" id="trainerBadge">未开始</span></div><p id="trainerFeedbackBody">选择训练模式。弹响当前和弦，判断稳定后会自动进入下一个。</p>
+</div>
+<div class="trainer-actions"><button type="button" class="btn" id="trainerListen" disabled>▶ 听当前和弦</button><button type="button" class="btn" id="trainerStop" disabled>结束并记录</button><button type="button" class="btn btn-primary" id="trainerConfirm" hidden>✓ 已弹对</button><button type="button" class="btn" id="trainerSkip" hidden>跳过这次</button></div>
+<div class="trainer-result" id="trainerResult" hidden><strong id="trainerResultTitle">本次练习结束</strong><p id="trainerResultText"></p><a class="btn btn-primary" href="practice-center.html">查看我的练习 →</a> <button class="btn" type="button" id="trainerAgain">再练一组</button></div>
+</section>
+</div>
+<section class="trainer-card trainer-tips"><h2>怎么练得更有效？</h2><ol><li>先用<a href="tuner.html">调音器</a>确认标准调弦，再按指法图，避开标记 × 的弦。</li><li>每次弹一遍完整和弦，让各弦都发出清晰的声音；不必急着加快。</li><li>识别只比较大、小三和弦的音集合，不判断具体按弦手势、转位或所有杂音。单音、失真、混响或没弹响的弦可能导致不确定结果。识别不是准确率保证。</li><li>想分析更多种类的和弦或录音？可打开 <a href="https://detect.chord.cafe/?mode=mic" target="_blank" rel="noopener noreferrer">Chord Detective 和弦侦查员</a>。本页采用其 FFT 音高集合方法，并为训练增加保守判定。</li></ol></section>
+</main>
+<footer class="footer">拾音吉他课 · <a href="https://chord.cafe">和弦间</a></footer>
+<script src="js/nav.js?v=10"></script>
+<script src="js/guitar-audio.js?v=1"></script>
+<script src="js/chord-renderer.js?v=2"></script>
+<script src="js/progress.js?v=1"></script>
+<script src="js/chord-recognition.js?v=1"></script>
+<script src="js/chord-trainer.js?v=1"></script>
+</body>
+</html>

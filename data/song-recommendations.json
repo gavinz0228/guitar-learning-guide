@@ -1,0 +1,207 @@
+[
+  {
+    "id": "twinkle",
+    "title": "小星星",
+    "artist": "传统儿歌",
+    "difficulty": 1,
+    "chords": [
+      "C",
+      "G",
+      "F"
+    ]
+  },
+  {
+    "id": "two-tigers",
+    "title": "两只老虎",
+    "artist": "传统儿歌",
+    "difficulty": 1,
+    "chords": [
+      "C",
+      "G7"
+    ]
+  },
+  {
+    "id": "happy-birthday",
+    "title": "生日快乐歌",
+    "artist": "传统歌曲",
+    "difficulty": 1,
+    "chords": [
+      "C",
+      "G",
+      "F"
+    ]
+  },
+  {
+    "id": "tongzhuo",
+    "title": "同桌的你",
+    "artist": "老狼",
+    "difficulty": 2,
+    "chords": [
+      "C",
+      "Am",
+      "Dm",
+      "G7"
+    ]
+  },
+  {
+    "id": "childhood",
+    "title": "童年",
+    "artist": "罗大佑",
+    "difficulty": 2,
+    "chords": [
+      "C",
+      "Am",
+      "Dm",
+      "G7",
+      "Em"
+    ]
+  },
+  {
+    "id": "grandmother",
+    "title": "外婆的澎湖湾",
+    "artist": "潘安邦",
+    "difficulty": 2,
+    "chords": [
+      "C",
+      "Am",
+      "Dm",
+      "G7",
+      "F"
+    ]
+  },
+  {
+    "id": "wonderful",
+    "title": "奇妙能力歌",
+    "artist": "陈粒",
+    "difficulty": 2,
+    "chords": [
+      "C",
+      "G",
+      "Am",
+      "Em",
+      "F"
+    ]
+  },
+  {
+    "id": "gentle",
+    "title": "恰似你的温柔",
+    "artist": "蔡琴",
+    "difficulty": 3,
+    "chords": [
+      "C",
+      "G",
+      "Am",
+      "Em",
+      "F",
+      "Dm7"
+    ]
+  },
+  {
+    "id": "romance",
+    "title": "爱的罗曼史",
+    "artist": "西班牙民谣",
+    "difficulty": 3,
+    "chords": [
+      "Am",
+      "E",
+      "Dm",
+      "G7",
+      "C",
+      "F",
+      "E7"
+    ]
+  },
+  {
+    "id": "moon",
+    "title": "月亮代表我的心",
+    "artist": "邓丽君",
+    "difficulty": 3,
+    "chords": [
+      "C",
+      "G",
+      "Am",
+      "Em",
+      "F",
+      "Dm7",
+      "G7"
+    ]
+  },
+  {
+    "id": "sunny",
+    "title": "晴天",
+    "artist": "周杰伦",
+    "difficulty": 3,
+    "chords": [
+      "C",
+      "G",
+      "Am",
+      "Em",
+      "F",
+      "Dm7",
+      "G7",
+      "Bm7"
+    ]
+  },
+  {
+    "id": "brightest-star",
+    "title": "夜空中最亮的星",
+    "artist": "逃跑计划",
+    "difficulty": 4,
+    "chords": [
+      "C",
+      "G",
+      "Am",
+      "Em",
+      "F",
+      "C9",
+      "Dm7",
+      "Gsus4"
+    ]
+  },
+  {
+    "id": "chengdu",
+    "title": "成都",
+    "artist": "赵雷",
+    "difficulty": 4,
+    "chords": [
+      "C",
+      "G",
+      "Am",
+      "Em",
+      "F",
+      "Dm7",
+      "G7",
+      "E7"
+    ]
+  },
+  {
+    "id": "hotel-california",
+    "title": "Hotel California",
+    "artist": "Eagles",
+    "difficulty": 5,
+    "chords": [
+      "Bm",
+      "F#",
+      "A",
+      "E",
+      "G",
+      "D",
+      "Em"
+    ]
+  },
+  {
+    "id": "tears-in-heaven",
+    "title": "Tears in Heaven",
+    "artist": "Eric Clapton",
+    "difficulty": 5,
+    "chords": [
+      "A",
+      "E",
+      "F#m",
+      "D",
+      "Bm",
+      "G",
+      "Dmaj7"
+    ]
+  }
+]
