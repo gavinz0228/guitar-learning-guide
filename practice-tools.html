@@ -7,7 +7,7 @@
   <title>练习工具 | 吉他学习指南</title>
   <link rel="canonical" href="https://guitar.chord.cafe/practice-tools">
   <meta name="description" content="节拍器、节奏型播放器和前三品音名小游戏，帮助吉他初学者稳定节奏并熟悉前三品音名。">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=13">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@500;700&display=swap" rel="stylesheet">
@@ -309,7 +309,7 @@
 
     .fretboard-game-wrap {
       overflow-x: auto;
-      background: rgba(0,0,0,0.28);
+      background: #eee7dc;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-lg);
       padding: 0.85rem;
@@ -323,15 +323,15 @@
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 16px;
       overflow: hidden;
-      background: #090912;
+      background: #fcfaf5;
     }
 
     .fret-cell, .fret-head {
       min-height: 48px;
       display: grid;
       place-items: center;
-      border-right: 1px solid rgba(255,255,255,0.12);
-      border-bottom: 1px solid rgba(255,255,255,0.12);
+      border-right: 1px solid #ded7cb;
+      border-bottom: 1px solid #ded7cb;
       color: var(--text-muted);
       font-family: 'Fira Code', monospace;
       font-weight: 700;
@@ -340,7 +340,7 @@
 
     .fret-head {
       min-height: 36px;
-      background: rgba(255,255,255,0.04);
+      background: #efe9de;
       font-size: 0.78rem;
       color: var(--text-secondary);
     }
@@ -355,8 +355,8 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.055);
+      border: 1px solid #d2c8b9;
+      background: #f5eee4;
       color: var(--text-secondary);
       cursor: pointer;
       font-family: 'Fira Code', monospace;
@@ -467,7 +467,13 @@
       .mode-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .answers-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .note-map-hint { grid-template-columns: 1fr; }
-      .beat-row { grid-template-columns: repeat(4, minmax(54px, 1fr)); overflow-x: auto; }
+      .beat-row { grid-template-columns: repeat(4, minmax(0, 1fr)); overflow-x: auto; }
+      .fretboard-game-wrap { padding:.25rem; }
+      .fretboard-game { min-width:0; grid-template-columns:minmax(34px,.85fr) repeat(4,minmax(0,1fr)); }
+      .fret-cell,.fret-head { min-width:0; }
+      .fret-head,.fret-label { font-size:.65rem; }
+      .fret-button { width:100%; height:44px; border-radius:8px; }
+
     }
   </style>
 </head>
@@ -614,7 +620,7 @@
     <p>&copy; 2026 吉他学习指南. All rights reserved. 🎸</p>
   </footer>
 
-  <script src="js/nav.js?v=8"></script>
+  <script src="js/nav.js?v=9"></script>
   <script src="js/fretboard-renderer.js?v=5"></script>
   <script src="js/rhythm-engine.js?v=1"></script>
   <script>

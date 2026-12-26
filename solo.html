@@ -7,7 +7,7 @@
   <title>Solo教程 | 吉他学习指南</title>
   <link rel="canonical" href="https://guitar.chord.cafe/solo">
   <meta name="description" content="五声音阶入门到进阶技巧，配备节拍器和练习乐句示例">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=13">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -327,6 +327,7 @@
         font-size: 1rem;
       }
     }
+    @media(max-width:600px) { .practice-controls .bpm-control{width:100%;min-width:0;gap:.5rem;padding:.65rem .75rem}.practice-controls .bpm-value{min-width:2.3rem;font-size:1.15rem}.practice-controls .practice-btn{flex:1;min-height:44px} }
   </style>
 </head>
 <body>
@@ -355,8 +356,8 @@
       
       <div class="practice-controls">
         <div class="bpm-control">
-          <label>BPM</label>
-          <input type="range" id="bpmSlider" min="40" max="160" value="70" style="width: 150px;">
+          <label for="bpmSlider">BPM</label>
+          <input type="range" id="bpmSlider" min="40" max="160" value="70" style="width: min(150px, 100%); min-width:0; flex:1;">
           <span class="bpm-value" id="bpmDisplay">70</span>
         </div>
         <button class="practice-btn metronome" id="btnMetronome">
@@ -397,7 +398,7 @@
     <p>&copy; 2026 吉他学习指南. All rights reserved. 🎸</p>
   </footer>
 
-  <script src="js/nav.js?v=8"></script>
+  <script src="js/nav.js?v=9"></script>
   <script src="js/fretboard-renderer.js?v=5"></script>
   <script>
     (function() {
