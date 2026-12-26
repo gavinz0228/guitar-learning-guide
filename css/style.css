@@ -892,3 +892,24 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid #
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior:auto!important;animation:none!important;transition:none!important; }
 }
+
+
+/* Accessible mobile navigation: no clipped horizontal dropdowns. */
+.nav-mobile-toggle { display:none; }
+.nav-brand:focus-visible,.nav-link:focus-visible,.nav-mobile-toggle:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible { outline:3px solid #a74124;outline-offset:3px; }
+@media (max-width: 900px) {
+  .main-nav .nav-container { position:relative; gap:.5rem; }
+  .main-nav .nav-brand>span:last-child { display:block; }
+  .main-nav .nav-mobile-toggle { display:inline-flex; align-items:center; justify-content:center; gap:.35rem; border:1px solid #d7cfc1; background:#fcfaf6; color:#322b22; border-radius:12px; padding:.55rem .9rem; min-height:44px; cursor:pointer; font:inherit; font-size:.9rem; }
+  .main-nav .nav-links { display:none; position:absolute; left:0; right:0; top:calc(100% + .8rem); max-width:none; max-height:min(75vh,650px); overflow:auto; background:#fffdf8; border:1px solid #ded6c9; border-radius:18px; box-shadow:0 18px 60px #39291924; padding:.75rem; flex-direction:column; align-items:stretch; gap:.15rem; }
+  .main-nav .nav-links.mobile-open { display:flex; }
+  .main-nav .nav-link { display:flex; align-items:center; min-height:44px; font-size:1rem; padding:.65rem .8rem; border-radius:10px; }
+  .main-nav .nav-more { width:100%; }
+  .main-nav .nav-more .nav-menu { position:static; box-shadow:none; border:none; background:#f3eee5; padding:.25rem; margin:.25rem 0; min-width:0; }
+  .main-nav .nav-more summary::after { margin-left:auto; }
+  .page-content { padding-top:76px; }
+}
+@media(max-width:380px) { .nav-brand small { display:none; }.nav-brand { font-size:.95rem; }.hero-promises { font-size:.75rem; }.home-hero h1{font-size:2.75rem} }
+.btn.btn-primary { color:#fff; }
+.filter-tab.active { color:#fff; }
+.footer a { color:inherit;text-underline-offset:3px; }
