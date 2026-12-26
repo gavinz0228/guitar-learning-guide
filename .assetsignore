@@ -1,0 +1,13 @@
+.git/
+.github/
+.gitignore
+.assetsignore
+README.md
+plans.md
+scales_js_data.txt
+tests/
+wrangler.jsonc
+node_modules/
+.wrangler/
+.dev.vars*
+.env*
