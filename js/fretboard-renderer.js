@@ -192,7 +192,7 @@
     // --- Defaults ---
     var opts = options || {};
     var numFrets = opts.numFrets || 12;
-    var startFret = opts.startFret || 1;
+    var startFret = opts.startFret == null ? 1 : opts.startFret;
     var cagedShape = opts.cagedShape || null;
     var rootNote = opts.rootNote || null;
     var highlightRoots = opts.highlightRoots !== undefined ? opts.highlightRoots : true;
@@ -233,7 +233,7 @@
       line.setAttribute('y1', GRID_TOP);
       line.setAttribute('x2', x);
       line.setAttribute('y2', GRID_BOTTOM);
-      if (f === 0 && startFret === 1) {
+      if ((f === 0 && startFret === 1) || (f === 1 && startFret === 0)) {
         // Nut - thick line
         line.setAttribute('stroke', COLORS.NUT);
         line.setAttribute('stroke-width', 4);
@@ -288,7 +288,7 @@
     for (var f3 = 0; f3 < numFrets; f3++) {
       var absoluteFret = startFret + f3;
       var markerX = LEFT_MARGIN + (f3 + 0.5) * fretSpacing;
-      if (absoluteFret % 12 === 0) {
+      if (absoluteFret > 0 && absoluteFret % 12 === 0) {
         // Double dots at 12th fret
         var dotY1 = GRID_TOP + 1.5 * stringSpacing;
         var dotY2 = GRID_TOP + 3.5 * stringSpacing;
@@ -416,7 +416,7 @@
 
       if (showLabels && note.label) {
         drawSVGText(svg, dotX, dotY + 1, note.label, {
-          'fill': '#fff',
+          'fill': /^(#fff|#ffffff|#f1c40f|#ff9f1c)$/i.test(fill) ? '#222' : '#fff',
           'font-size': '8px',
           'font-family': 'system-ui, sans-serif',
           'text-anchor': 'middle',
