@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:,">
   <title>和弦库 | 吉他学习指南</title>
+  <link rel="canonical" href="https://guitar.chord.cafe/chords">
   <meta name="description" content="完整的吉他和弦库，包含常用24个和弦的按法、音组成和指板图">
   <link rel="stylesheet" href="css/style.css?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,6 +87,9 @@
       align-items: center;
     }
     
+    .chord-diagram-holder { flex: 0 0 136px; max-width: 46%; }
+    .chord-diagram-holder svg { display:block; max-width:100%; height:auto; }
+    .chord-expand { display:block; margin-top:.6rem; border:0; background:none; color:var(--accent-secondary); font:inherit; padding:0; cursor:pointer; text-align:left; }
     .chord-fingers {
       font-family: 'Fira Code', monospace;
       font-size: 0.9rem;
@@ -202,6 +206,7 @@
       <button class="filter-tab" data-filter="minor">小三和弦</button>
       <button class="filter-tab" data-filter="dom7">属七和弦</button>
       <button class="filter-tab" data-filter="maj7">大七和弦</button>
+      <button class="filter-tab" data-filter="minor7">小七和弦</button>
     </div>
 
     <!-- Chord Grid -->
@@ -215,8 +220,9 @@
     <p>&copy; 2026 吉他学习指南. All rights reserved. 🎸</p>
   </footer>
 
-  <script src="js/nav.js?v=6"></script>
-  <script src="js/fretboard-renderer.js?v=4"></script>
+  <script src="js/nav.js?v=8"></script>
+  <script src="js/fretboard-renderer.js?v=5"></script>
+  <script src="js/chord-renderer.js?v=2"></script>
   <script>
     (function() {
       var grid = document.getElementById('chordGrid');
@@ -261,6 +267,7 @@
               if (currentFilter === 'minor') return c.category === 'minor';
               if (currentFilter === 'dom7') return c.category === 'dom7';
               if (currentFilter === 'maj7') return c.category === 'maj7';
+              if (currentFilter === 'minor7') return c.category === 'minor7';
               return true;
             });
 
@@ -286,7 +293,8 @@
           'major': '大三和弦',
           'minor': '小三和弦', 
           'dom7': '属七和弦',
-          'maj7': '大七和弦'
+          'maj7': '大七和弦',
+          'minor7': '小七和弦'
         }[chord.category] || chord.category;
 
         card.innerHTML = 
@@ -299,11 +307,10 @@
           '</div>' +
           '<div class="chord-body">' +
             '<div class="chord-preview">' +
-              '<div class="chord-fingers">' +
-                '<div>1指: ' + (chord.fingers && chord.fingers[0] ? escapeHtml(chord.fingers[0]) : '-') + '</div>' +
-                '<div>2指: ' + (chord.fingers && chord.fingers[1] ? escapeHtml(chord.fingers[1]) : '-') + '</div>' +
-                '<div>3指: ' + (chord.fingers && chord.fingers[2] ? escapeHtml(chord.fingers[2]) : '-') + '</div>' +
-              '</div>' +
+              '<div class="chord-diagram-holder"></div>' +
+              '<div class="chord-fingers"><div>6弦 → 1弦</div><div>' +
+                chord.frets.map(function(f) { return f < 0 ? 'X' : f; }).join(' · ') +
+              '</div><div>× 不弹 · ○ 空弦</div><button class="chord-expand" type="button" aria-expanded="false">查看音组成与技巧 ↓</button></div>' +
             '</div>' +
           '</div>' +
           '<div class="chord-details">' +
@@ -333,9 +340,13 @@
             '</div>' +
           '</div>';
 
+        window.renderChord(card.querySelector('.chord-diagram-holder'), chord);
+        var toggle = card.querySelector('.chord-expand');
         card.addEventListener('click', function(e) {
           // Toggle current card independently (don't close others)
           card.classList.toggle('expanded');
+          toggle.setAttribute('aria-expanded', String(card.classList.contains('expanded')));
+          toggle.textContent = card.classList.contains('expanded') ? '收起详情 ↑' : '查看音组成与技巧 ↓';
 
           if (card.classList.contains('expanded')) {
             setTimeout(function() {
@@ -361,7 +372,7 @@
         });
 
         window.renderFretboard(container, {
-          numFrets: 5,
+          numFrets: 6,
           startFret: 0,
           showLabels: true,
           notes: notes,

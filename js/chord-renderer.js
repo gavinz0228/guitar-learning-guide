@@ -28,12 +28,12 @@
   var GRID_TOP = MARGIN_TOP + 4;
   var GRID_BOTTOM = HEIGHT - MARGIN_BOTTOM;
   var STRING_SPACING = (GRID_RIGHT - GRID_LEFT) / 5; // ~18.8px
-  var FRET_SPACING = (GRID_BOTTOM - GRID_TOP) / 4;   // 5 frets -> 4 gaps
+  var FRET_SPACING = (GRID_BOTTOM - GRID_TOP) / 5;   // 5 frets -> 4 gaps
 
   // Colors
-  var THEME_COLOR = '#e63946';
+  var THEME_COLOR = '#c04e2c';
   var GRID_COLOR = '#666666';
-  var TEXT_COLOR = '#f0e6d0';
+  var TEXT_COLOR = '#302b24';
   var DOT_COLOR = '#ffffff';
   var ROOT_DOT_COLOR = THEME_COLOR;
   var MUTED_COLOR = '#999999';
@@ -63,6 +63,8 @@
     svg.setAttribute('height', HEIGHT);
     svg.setAttribute('viewBox', '0 0 ' + WIDTH + ' ' + HEIGHT);
     svg.setAttribute('class', 'chord-diagram');
+    svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', chordData.name + ' 和弦，6弦至1弦：' + chordData.frets.map(function(f) { return f < 0 ? '不弹' : f + '品'; }).join('，'));
     container.appendChild(svg);
 
     // --- 1. Chord Name at top (large) ---
@@ -89,7 +91,7 @@
     }
 
     // Horizontal fret lines (5 frets = 4 spaces)
-    for (var f = 0; f < 5; f++) {
+    for (var f = 0; f <= 5; f++) {
       var y = GRID_TOP + f * FRET_SPACING;
       var line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       line.setAttribute('x1', GRID_LEFT);

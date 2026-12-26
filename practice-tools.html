@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:,">
   <title>练习工具 | 吉他学习指南</title>
+  <link rel="canonical" href="https://guitar.chord.cafe/practice-tools">
   <meta name="description" content="节拍器、节奏型播放器和前三品音名小游戏，帮助吉他初学者稳定节奏并熟悉前三品音名。">
   <link rel="stylesheet" href="css/style.css?v=11">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -219,6 +220,9 @@
       margin-bottom: 0.35rem;
     }
 
+    .stroke-slot { display:inline-block; min-width:1.1em; text-align:center; border-radius:4px; }
+    .stroke-slot.beat-start { margin-left:.3em; }
+    .stroke-slot.playing { background:#c04e2c; color:white; }
     .rhythm-pattern {
       font-family: 'Fira Code', monospace;
       color: var(--text-accent);
@@ -490,7 +494,7 @@
                   <button class="mini-btn" id="bpmDownBtn" type="button" aria-label="降低 BPM">−</button>
                   <div>
                     <div class="bpm-display" id="bpmValue">80</div>
-                    <span class="bpm-unit">BPM</span>
+                    <span class="bpm-unit" id="bpmUnit">BPM · 四分音符</span>
                   </div>
                   <button class="mini-btn" id="bpmUpBtn" type="button" aria-label="提高 BPM">+</button>
                 </div>
@@ -500,7 +504,7 @@
                 <select class="tool-select" id="timeSignatureSelect">
                   <option value="4">4/4 常用</option>
                   <option value="3">3/4 华尔兹</option>
-                  <option value="6">6/8 摇摆</option>
+                  <option value="6">6/8 复拍子</option>
                 </select>
               </div>
               <div class="meter-panel">
@@ -530,24 +534,24 @@
             <div style="height: 1rem;"></div>
             <span class="panel-label">常用扫弦节奏</span>
             <div class="rhythm-grid" id="rhythmPatternGrid">
-              <button class="rhythm-card active" type="button" data-pattern="D D D D" data-name="四下扫" data-desc="最稳的入门节奏，每拍一个下扫。">
+              <button class="rhythm-card active" type="button" data-pattern-id="down" data-name="四下扫" data-desc="最稳的入门节奏，每拍一个下扫。">
                 <div class="rhythm-name">四下扫</div>
                 <div class="rhythm-pattern">下 下 下 下</div>
                 <div class="rhythm-desc">C ↔ G 转换入门</div>
               </button>
-              <button class="rhythm-card" type="button" data-pattern="D DU UDU" data-name="民谣八分" data-desc="最常见流行/民谣扫弦。">
+              <button class="rhythm-card" type="button" data-pattern-id="folk" data-name="民谣八分" data-desc="最常见流行/民谣扫弦。">
                 <div class="rhythm-name">民谣八分</div>
                 <div class="rhythm-pattern">下 下上 上下上</div>
                 <div class="rhythm-desc">弹唱常用</div>
               </button>
-              <button class="rhythm-card" type="button" data-pattern="D - DU - U DU" data-name="空拍律动" data-desc="带空拍，训练右手持续摆动。">
+              <button class="rhythm-card" type="button" data-pattern-id="rest" data-name="空拍律动" data-desc="带空拍，训练右手持续摆动。">
                 <div class="rhythm-name">空拍律动</div>
-                <div class="rhythm-pattern">下 空下上 空上 下上</div>
+                <div class="rhythm-pattern">下上 空上 下空 空上</div>
                 <div class="rhythm-desc">节奏稳定训练</div>
               </button>
-              <button class="rhythm-card" type="button" data-pattern="D DU D DU" data-name="3/4 分解感" data-desc="适合慢歌和三拍子。">
+              <button class="rhythm-card" type="button" data-pattern-id="waltz" data-name="3/4 分解感" data-desc="适合慢歌和三拍子。">
                 <div class="rhythm-name">3/4 分解感</div>
-                <div class="rhythm-pattern">下 下上 下 下上</div>
+                <div class="rhythm-pattern">下 下上 下上</div>
                 <div class="rhythm-desc">慢歌/华尔兹</div>
               </button>
             </div>
@@ -610,8 +614,9 @@
     <p>&copy; 2026 吉他学习指南. All rights reserved. 🎸</p>
   </footer>
 
-  <script src="js/nav.js?v=7"></script>
-  <script src="js/fretboard-renderer.js?v=4"></script>
+  <script src="js/nav.js?v=8"></script>
+  <script src="js/fretboard-renderer.js?v=5"></script>
+  <script src="js/rhythm-engine.js?v=1"></script>
   <script>
     (function() {
       'use strict';
@@ -629,9 +634,9 @@
       var bpm = 80;
       var isPlaying = false;
       var timerId = null;
-      var beatIndex = 0;
+      var tickIndex = 0;
       var audioCtx = null;
-      var selectedPattern = { name: '四下扫', pattern: 'D D D D', desc: '最稳的入门节奏，每拍一个下扫。' };
+      var selectedPattern = { id: 'down', name: '四下扫', desc: '最稳的入门节奏，每拍一个下扫。' };
       var tapTimes = [];
 
       var bpmValue = document.getElementById('bpmValue');
@@ -649,16 +654,16 @@
         if (isPlaying) restartMetronome();
       }
 
-      function getPatternSteps() {
-        return selectedPattern.pattern.trim().split(/\s+/);
+      function currentConfig() {
+        return GuitarRhythm.config(+timeSignatureSelect.value, +subdivisionSelect.value, selectedPattern.id);
       }
 
-      function updateBeatDots() {
-        var beats = parseInt(timeSignatureSelect.value, 10);
+      function updateBeatDots(activeBeat) {
+        var beats = currentConfig().beats;
         beatRow.innerHTML = '';
         for (var i = 0; i < beats; i++) {
           var dot = document.createElement('div');
-          dot.className = 'beat-dot' + (i === beatIndex % beats ? ' active' : '');
+          dot.className = 'beat-dot' + (i === (activeBeat || 0) ? ' active' : '');
           dot.textContent = i + 1;
           beatRow.appendChild(dot);
         }
@@ -669,50 +674,55 @@
         if (audioCtx.state === 'suspended') audioCtx.resume();
       }
 
-      function clickSound(accent, symbol) {
+      function clickSound(accent, symbol, isBeat) {
         ensureAudio();
         var now = audioCtx.currentTime;
         var osc = audioCtx.createOscillator();
         var gain = audioCtx.createGain();
-        var isRest = symbol === '-';
-        osc.type = symbol === 'U' ? 'triangle' : 'square';
-        osc.frequency.value = isRest ? 220 : (accent ? 1120 : (symbol === 'U' ? 760 : 920));
-        gain.gain.setValueAtTime(isRest ? 0.018 : 0.15, now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + (isRest ? 0.045 : 0.075));
+        var hasStroke = symbol === 'D' || symbol === 'U';
+        osc.type = symbol === 'U' ? 'triangle' : 'sine';
+        osc.frequency.value = accent ? 1120 : symbol === 'U' ? 760 : symbol === 'D' ? 920 : 660;
+        gain.gain.setValueAtTime(accent ? 0.15 : hasStroke ? 0.12 : isBeat ? 0.08 : 0.035, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
         osc.connect(gain).connect(audioCtx.destination);
         osc.start(now);
-        osc.stop(now + 0.08);
-      }
-
-      function rhythmLabel(symbol) {
-        if (symbol === 'D') return '下扫';
-        if (symbol === 'U') return '上扫';
-        if (symbol === 'DU') return '下上';
-        if (symbol === 'UDU') return '上下上';
-        if (symbol === '-') return '空拍';
-        return symbol;
+        osc.stop(now + 0.06);
       }
 
       function tick() {
-        var beats = parseInt(timeSignatureSelect.value, 10);
-        var steps = getPatternSteps();
-        var symbol = steps[beatIndex % steps.length];
-        updateBeatDots();
-        clickSound(beatIndex % beats === 0, symbol === 'DU' ? 'D' : symbol);
-        status.textContent = selectedPattern.name + '：第 ' + ((beatIndex % beats) + 1) + ' 拍 · ' + rhythmLabel(symbol) + '（' + bpm + ' BPM）';
-        beatIndex += 1;
+        var cfg = currentConfig();
+        var p = GuitarRhythm.pulse(cfg, tickIndex);
+        updateBeatDots(p.beat);
+        if (p.click || p.stroke === 'D' || p.stroke === 'U') clickSound(p.accent, p.stroke, p.sub === 0);
+        var slots = document.querySelectorAll('.rhythm-card.active .stroke-slot');
+        slots.forEach(function(el, i) { el.classList.toggle('playing', i === p.slot); });
+        var stroke = p.stroke === 'D' ? '下扫' : p.stroke === 'U' ? '上扫' : p.stroke === '-' ? '空拍（不扫弦）' : '细分拍';
+        status.textContent = (cfg.active ? selectedPattern.name : '自由节拍器') + '：第 ' + (p.beat + 1) + ' 拍 · ' + (cfg.active ? stroke : '子拍 ' + (p.sub + 1)) + '（' + bpm + ' BPM）';
+        tickIndex += 1;
       }
 
       function intervalMs() {
-        var subdiv = parseInt(subdivisionSelect.value, 10);
-        return 60000 / bpm / subdiv;
+        return GuitarRhythm.intervalMs(bpm, currentConfig());
+      }
+
+      function syncMeter() {
+        var compound = +timeSignatureSelect.value === 6;
+        subdivisionSelect.innerHTML = compound ?
+          '<option value="1">附点四分音符</option><option value="3">八分音符</option><option value="6">十六分音符</option>' :
+          '<option value="1">四分音符</option><option value="2">八分音符</option><option value="4">十六分音符</option>';
+        document.getElementById('bpmUnit').textContent = compound ? 'BPM · 附点四分音符' : 'BPM · 四分音符';
+        if (!currentConfig().active) {
+          document.querySelectorAll('.rhythm-card').forEach(function(c) { c.classList.remove('active'); });
+          selectedPattern = { id: null, name: '自由节拍器' };
+          status.textContent = '自由节拍器：选择适合该拍号的节奏型，或直接开始。';
+        }
       }
 
       function startMetronome() {
         if (isPlaying) return;
         isPlaying = true;
         startBtn.textContent = '⏸ 停止';
-        beatIndex = 0;
+        tickIndex = 0;
         tick();
         timerId = window.setInterval(tick, intervalMs());
       }
@@ -722,13 +732,14 @@
         startBtn.textContent = '▶ 开始';
         if (timerId) window.clearInterval(timerId);
         timerId = null;
-        status.textContent = '已停止。换和弦训练建议：每 4 拍换一次，先求稳再提速。';
+        document.querySelectorAll('.stroke-slot.playing').forEach(function(el) { el.classList.remove('playing'); });
+        status.textContent = '已停止。换和弦时先求稳，再提速。';
       }
 
       function restartMetronome() {
         if (!isPlaying) { updateBeatDots(); return; }
         if (timerId) window.clearInterval(timerId);
-        beatIndex = 0;
+        tickIndex = 0;
         tick();
         timerId = window.setInterval(tick, intervalMs());
       }
@@ -736,7 +747,7 @@
       document.getElementById('bpmDownBtn').addEventListener('click', function() { setBpm(bpm - 5); });
       document.getElementById('bpmUpBtn').addEventListener('click', function() { setBpm(bpm + 5); });
       startBtn.addEventListener('click', function() { isPlaying ? stopMetronome() : startMetronome(); });
-      timeSignatureSelect.addEventListener('change', restartMetronome);
+      timeSignatureSelect.addEventListener('change', function() { syncMeter(); restartMetronome(); });
       subdivisionSelect.addEventListener('change', restartMetronome);
       document.getElementById('tapTempoBtn').addEventListener('click', function() {
         var now = Date.now();
@@ -754,10 +765,19 @@
       });
 
       document.querySelectorAll('#rhythmPatternGrid .rhythm-card').forEach(function(card) {
+        var def = GuitarRhythm.patterns[card.dataset.patternId];
+        var display = card.querySelector('.rhythm-pattern');
+        display.innerHTML = def.steps.map(function(symbol, i) {
+          return '<span class="stroke-slot' + (i % def.stepsPerBeat === 0 ? ' beat-start' : '') + '">' + ({D:'下',U:'上','-':'空'}[symbol]) + '</span>';
+        }).join('');
         card.addEventListener('click', function() {
           document.querySelectorAll('#rhythmPatternGrid .rhythm-card').forEach(function(c) { c.classList.remove('active'); });
           card.classList.add('active');
-          selectedPattern = { name: card.dataset.name, pattern: card.dataset.pattern, desc: card.dataset.desc };
+          selectedPattern = { id: card.dataset.patternId, name: card.dataset.name, desc: card.dataset.desc };
+          var pattern = GuitarRhythm.patterns[selectedPattern.id];
+          timeSignatureSelect.value = String(pattern.meter);
+          syncMeter();
+          subdivisionSelect.value = String(pattern.stepsPerBeat);
           status.textContent = selectedPattern.name + '：' + selectedPattern.desc;
           restartMetronome();
         });

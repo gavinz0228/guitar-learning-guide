@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" href="data:,">
   <title>乐理知识 | 吉他学习指南</title>
+  <link rel="canonical" href="https://guitar.chord.cafe/theory">
   <meta name="description" content="从基础概念到高级和弦理论，包含交互式和弦构建器">
   <link rel="stylesheet" href="css/style.css?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -275,7 +276,7 @@
               </ul>
 
               <h4>七和弦 (Seventh Chords)</h4>
-              <p>在三和弦基础上加入第七个三度音（7音）。</p>
+              <p>在三和弦基础上再叠置一个三度，加入距根音七度的音。</p>
               <ul>
                 <li>属七和弦 (7)：1 - 3 - 5 - ♭7</li>
                 <li>大七和弦 (maj7)：1 - 3 - 5 - 7</li>
@@ -292,14 +293,14 @@
                   <option value="C">C</option>
                   <option value="C#">C#</option>
                   <option value="D">D</option>
-                  <option value="D#">D#</option>
+                  <option value="Eb">E♭</option>
                   <option value="E">E</option>
                   <option value="F">F</option>
                   <option value="F#">F#</option>
                   <option value="G">G</option>
-                  <option value="G#">G#</option>
+                  <option value="Ab">A♭</option>
                   <option value="A">A</option>
-                  <option value="A#">A#</option>
+                  <option value="Bb">B♭</option>
                   <option value="B">B</option>
                 </select>
                 <select class="builder-select" id="chordQuality">
@@ -375,8 +376,8 @@
               <p>五度圈是展示所有调之间关系的图形化工具。它帮助我们理解：</p>
               <ul>
                 <li>相邻的调只相差一个升降号</li>
-                <li>顺时针方向增加升号（销号）</li>
-                <li>逆时针方向增加降号</li>
+                <li>顺时针方向增加升号（或减少降号）</li>
+                <li>逆时针方向增加降号（或减少升号）</li>
               </ul>
 
               <h4>常见进行</h4>
@@ -396,8 +397,8 @@
     <p>&copy; 2026 吉他学习指南. All rights reserved. 🎸</p>
   </footer>
 
-  <script src="js/nav.js?v=6"></script>
-  <script src="js/fretboard-renderer.js?v=4"></script>
+  <script src="js/nav.js?v=8"></script>
+  <script src="js/fretboard-renderer.js?v=5"></script>
   <script>
     (function() {
       // Accordion functionality
@@ -427,11 +428,15 @@
       function updateChord() {
         var root = rootNote.value;
         var quality = chordQuality.value;
-        var rootIndex = notes.indexOf(root);
+        var letters = ['C', 'D', 'E', 'F', 'G', 'A', 'B'];
+        var natural = [0, 2, 4, 5, 7, 9, 11];
+        var letterIndex = letters.indexOf(root[0]);
+        var rootIndex = natural[letterIndex] + (root[1] === '#' ? 1 : root[1] === 'b' ? -1 : 0);
         var intervals = chordTypes[quality].intervals;
-
-        var chordNotes = intervals.map(function(interval) {
-          return notes[(rootIndex + interval) % 12];
+        var chordNotes = intervals.map(function(interval, i) {
+          var degree = (letterIndex + 2 * i) % 7;
+          var accidental = ((rootIndex + interval - natural[degree] + 18) % 12) - 6;
+          return letters[degree] + (accidental > 0 ? '♯'.repeat(accidental) : '♭'.repeat(-accidental));
         });
 
         chordResult.textContent = chordNotes.join(' - ');
