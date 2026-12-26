@@ -309,7 +309,7 @@
 
     .fretboard-game-wrap {
       overflow-x: auto;
-      background: rgba(0,0,0,0.28);
+      background: #eee7dc;
       border: 1px solid var(--glass-border);
       border-radius: var(--radius-lg);
       padding: 0.85rem;
@@ -323,15 +323,15 @@
       border: 1px solid rgba(255,255,255,0.12);
       border-radius: 16px;
       overflow: hidden;
-      background: #090912;
+      background: #fcfaf5;
     }
 
     .fret-cell, .fret-head {
       min-height: 48px;
       display: grid;
       place-items: center;
-      border-right: 1px solid rgba(255,255,255,0.12);
-      border-bottom: 1px solid rgba(255,255,255,0.12);
+      border-right: 1px solid #ded7cb;
+      border-bottom: 1px solid #ded7cb;
       color: var(--text-muted);
       font-family: 'Fira Code', monospace;
       font-weight: 700;
@@ -340,7 +340,7 @@
 
     .fret-head {
       min-height: 36px;
-      background: rgba(255,255,255,0.04);
+      background: #efe9de;
       font-size: 0.78rem;
       color: var(--text-secondary);
     }
@@ -355,8 +355,8 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.055);
+      border: 1px solid #d2c8b9;
+      background: #f5eee4;
       color: var(--text-secondary);
       cursor: pointer;
       font-family: 'Fira Code', monospace;
@@ -467,7 +467,13 @@
       .mode-switch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .answers-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .note-map-hint { grid-template-columns: 1fr; }
-      .beat-row { grid-template-columns: repeat(4, minmax(54px, 1fr)); overflow-x: auto; }
+      .beat-row { grid-template-columns: repeat(4, minmax(0, 1fr)); overflow-x: auto; }
+      .fretboard-game-wrap { padding:.25rem; }
+      .fretboard-game { min-width:0; grid-template-columns:minmax(34px,.85fr) repeat(4,minmax(0,1fr)); }
+      .fret-cell,.fret-head { min-width:0; }
+      .fret-head,.fret-label { font-size:.65rem; }
+      .fret-button { width:100%; height:44px; border-radius:8px; }
+
     }
   </style>
 </head>
