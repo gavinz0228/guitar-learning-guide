@@ -2,14 +2,15 @@
   'use strict';
 
   var primary = [
-    { id: 'beginner', label: '14 天入门课', href: 'beginner.html' },
-    { id: 'roadmap', label: '学习路线', href: 'roadmap.html' },
+    { id: 'beginner', label: '入门课', href: 'beginner.html' },
+    { id: 'tuner', label: '调音器', href: 'tuner.html' },
     { id: 'chords', label: '和弦', href: 'chords.html' },
     { id: 'songs', label: '歌曲', href: 'songs.html' },
     { id: 'practice-tools', label: '练习工具', href: 'practice-tools.html' }
   ];
 
   var more = [
+    { id: 'roadmap', label: '学习路线', href: 'roadmap.html' },
     { id: 'scales', label: '音阶', href: 'scales.html' },
     { id: 'theory', label: '乐理', href: 'theory.html' },
     { id: 'solo', label: 'Solo', href: 'solo.html' },
@@ -21,6 +22,7 @@
     a.href = item.href;
     a.textContent = item.label;
     a.className = 'nav-link' + (current === item.id ? ' active' : '');
+    if (current === item.id) a.setAttribute('aria-current', 'page');
     return a;
   }
 
@@ -41,6 +43,7 @@
 
     var links = document.createElement('div');
     links.className = 'nav-links';
+    links.id = 'siteNavLinks';
     primary.forEach(function (item) { links.appendChild(link(item, current)); });
 
     var dropdown = document.createElement('details');
@@ -60,7 +63,23 @@
     start.className = 'nav-cta';
     start.textContent = '开始学习 →';
 
+    var mobileToggle = document.createElement('button');
+    mobileToggle.className = 'nav-mobile-toggle';
+    mobileToggle.type = 'button';
+    mobileToggle.setAttribute('aria-controls','siteNavLinks');
+    mobileToggle.setAttribute('aria-expanded','false');
+    mobileToggle.innerHTML = '<span aria-hidden="true">☰</span> 菜单';
+    function setMobile(open) {
+      links.classList.toggle('mobile-open',open);
+      mobileToggle.setAttribute('aria-expanded',String(open));
+      mobileToggle.innerHTML = open ? '<span aria-hidden="true">×</span> 关闭' : '<span aria-hidden="true">☰</span> 菜单';
+      if (!open) dropdown.open = false;
+    }
+    mobileToggle.addEventListener('click',function(){setMobile(mobileToggle.getAttribute('aria-expanded')!=='true');});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(links.classList.contains('mobile-open')){setMobile(false);mobileToggle.focus();}else dropdown.open=false;}});
+    document.addEventListener('click',function(e){if(!nav.contains(e.target)){if(links.classList.contains('mobile-open'))setMobile(false);dropdown.open=false;}});
     container.appendChild(brand);
+    container.appendChild(mobileToggle);
     container.appendChild(links);
     container.appendChild(start);
     nav.appendChild(container);
