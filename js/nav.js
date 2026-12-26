@@ -2,6 +2,7 @@
   'use strict';
 
   var primary = [
+    { id: 'beginner', label: '14 天入门课', href: 'beginner.html' },
     { id: 'roadmap', label: '学习路线', href: 'roadmap.html' },
     { id: 'chords', label: '和弦', href: 'chords.html' },
     { id: 'songs', label: '歌曲', href: 'songs.html' },
@@ -55,7 +56,7 @@
     links.appendChild(dropdown);
 
     var start = document.createElement('a');
-    start.href = 'roadmap.html';
+    start.href = 'beginner.html';
     start.className = 'nav-cta';
     start.textContent = '开始学习 →';
 
