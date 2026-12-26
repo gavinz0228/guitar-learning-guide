@@ -3,13 +3,16 @@
 
   var primary = [
     { id: 'beginner', label: '入门课', href: 'beginner.html' },
-    { id: 'tuner', label: '调音器', href: 'tuner.html' },
+    { id: 'trainer', label: '和弦挑战', href: 'trainer.html' },
     { id: 'chords', label: '和弦', href: 'chords.html' },
-    { id: 'songs', label: '歌曲', href: 'songs.html' },
-    { id: 'practice-tools', label: '练习工具', href: 'practice-tools.html' }
+    { id: 'tuner', label: '调音器', href: 'tuner.html' },
+    { id: 'practice-center', label: '我的练习', href: 'practice-center.html' }
   ];
 
   var more = [
+    { id: 'visual-lessons', label: '动画课堂', href: 'visual-lessons.html' },
+    { id: 'practice-tools', label: '节拍与音名', href: 'practice-tools.html' },
+    { id: 'songs', label: '练习歌曲', href: 'songs.html' },
     { id: 'roadmap', label: '学习路线', href: 'roadmap.html' },
     { id: 'scales', label: '音阶', href: 'scales.html' },
     { id: 'theory', label: '乐理', href: 'theory.html' },
@@ -19,7 +22,7 @@
 
   function link(item, current) {
     var a = document.createElement('a');
-    a.href = item.href;
+    a.href = "/" + item.href.replace(/^\//,"");
     a.textContent = item.label;
     a.className = 'nav-link' + (current === item.id ? ' active' : '');
     if (current === item.id) a.setAttribute('aria-current', 'page');
@@ -29,6 +32,10 @@
   function createNav() {
     var file = window.location.pathname.split('/').pop() || 'index.html';
     var current = file.replace('.html', '');
+    var section = window.location.pathname.split('/').filter(Boolean)[0];
+    if (section === 'chord') current='chords';
+    if (section === 'scale') current='scales';
+    if (section === 'lesson') current='beginner';
     var nav = document.createElement('nav');
     nav.className = 'main-nav';
     nav.setAttribute('aria-label', '主导航');
@@ -37,7 +44,7 @@
     container.className = 'nav-container';
 
     var brand = document.createElement('a');
-    brand.href = 'index.html';
+    brand.href = '/';
     brand.className = 'nav-brand';
     brand.innerHTML = '<span class="brand-mark">拾</span><span>拾音吉他课<small>BEGINNER GUITAR</small></span>';
 
@@ -59,7 +66,7 @@
     links.appendChild(dropdown);
 
     var start = document.createElement('a');
-    start.href = 'beginner.html';
+    start.href = '/beginner';
     start.className = 'nav-cta';
     start.textContent = '开始学习 →';
 

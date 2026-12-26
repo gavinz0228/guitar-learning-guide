@@ -2,8 +2,35 @@
   "name": "guitar-learning-guide",
   "compatibility_date": "2026-12-25",
   "assets": {
-    "directory": ".",
+    "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
+  },
+  "build": {
+    "command": "node scripts/build-seo.mjs",
+    "watch_dir": [
+      "scripts",
+      "js",
+      "css",
+      "data",
+      "licenses",
+      "sitemap.xml",
+      "beginner.html",
+      "caged.html",
+      "chord-mastery.html",
+      "chords.html",
+      "index.html",
+      "practice-center.html",
+      "practice-tools.html",
+      "roadmap.html",
+      "scales.html",
+      "shell-voicing.html",
+      "solo.html",
+      "songs.html",
+      "theory.html",
+      "trainer.html",
+      "tuner.html",
+      "visual-lessons.html"
+    ]
   }
 }

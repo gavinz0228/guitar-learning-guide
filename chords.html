@@ -7,7 +7,7 @@
   <title>和弦库 | 吉他学习指南</title>
   <link rel="canonical" href="https://guitar.chord.cafe/chords">
   <meta name="description" content="完整的吉他和弦库，包含常用24个和弦的按法、音组成和指板图">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=14">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -95,6 +95,7 @@
     .chord-search label { font-weight:700; font-size:.9rem; }
     .chord-search p { color:#71685d; font-size:.85rem; }
     .chord-preview-actions { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin-top:.5rem; }
+    .chord-link {font-size:.8rem;color:#a74124;text-underline-offset:3px;}
     .chord-listen { border:1px solid #e3d2c5; background:#f8e9df; color:#8a341e; border-radius:10px; font:inherit; padding:.55rem .7rem; min-height:42px; cursor:pointer; }
     .chord-fingers {
       font-family: 'Fira Code', monospace;
@@ -227,7 +228,7 @@
     <p>&copy; 2026 吉他学习指南. All rights reserved. 🎸</p>
   </footer>
 
-  <script src="js/nav.js?v=9"></script>
+  <script src="js/nav.js?v=10"></script>
   <script src="js/fretboard-renderer.js?v=5"></script>
   <script src="js/chord-renderer.js?v=2"></script>
   <script src="js/guitar-audio.js?v=1"></script>
@@ -326,7 +327,7 @@
               '<div class="chord-diagram-holder"></div>' +
               '<div class="chord-fingers"><div>6弦 → 1弦</div><div>' +
                 chord.frets.map(function(f) { return f < 0 ? 'X' : f; }).join(' · ') +
-              '</div><div>× 不弹 · ○ 空弦</div><div class="chord-preview-actions"><button class="chord-listen" type="button">▶ 试听</button><button class="chord-expand" type="button" aria-expanded="false">查看技巧 ↓</button></div></div>' +
+              '</div><div>× 不弹 · ○ 空弦</div><div class="chord-preview-actions"><button class="chord-listen" type="button">▶ 试听</button><button class="chord-expand" type="button" aria-expanded="false">查看技巧 ↓</button><a class="chord-link" href="/chord/' + encodeURIComponent(chord.name.toLowerCase()) + '/">详细指法 ↗</a></div></div>' +
             '</div>' +
           '</div>' +
           '<div class="chord-details">' +
@@ -366,6 +367,7 @@
           catch{listen.textContent='无法播放';}
         });
         card.addEventListener('click', function(e) {
+          if(e.target.closest('a')) return;
           // Toggle current card independently (don't close others)
           card.classList.toggle('expanded');
           toggle.setAttribute('aria-expanded', String(card.classList.contains('expanded')));

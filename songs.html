@@ -7,7 +7,7 @@
   <title>练习曲目 | 吉他学习指南</title>
   <link rel="canonical" href="https://guitar.chord.cafe/songs">
   <meta name="description" content="经典流行歌曲的和弦谱，分级练习，满足不同水平需求">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=14">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
@@ -204,7 +204,7 @@
         justify-content: flex-start;
       }
     }
-  </style>
+  .song-recommend-banner{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1rem 1.25rem;background:#edf1e6;border:1px solid #cbd7c2;border-radius:18px;margin:0 0 1rem}.song-recommend-banner p{font-size:.85rem;color:#54614f;margin-top:.25rem}.song-external{display:inline-flex;margin-bottom:.65rem;min-height:36px;align-items:center;color:#a43e24;font-size:.85rem;font-weight:700;text-underline-offset:4px}</style>
 </head>
 <body>
   <!-- Page Content -->
@@ -218,6 +218,7 @@
       </p>
     </div>
 
+    <section class="song-recommend-banner" aria-label="个性化推荐"><div><strong>不知道先练哪首？</strong><p>标记你会的和弦，系统根据本站练习版的和弦集合推荐曲目。</p></div><a class="btn btn-primary" href="/practice-center#recommendations">查看我的推荐 →</a></section>
     <!-- Filter Tabs -->
     <div class="filter-tabs" id="filterTabs">
       <button class="filter-tab active" data-filter="all">全部</button>
@@ -239,7 +240,7 @@
     <p>&copy; 2026 吉他学习指南. All rights reserved. 🎸</p>
   </footer>
 
-  <script src="js/nav.js?v=9"></script>
+  <script src="js/nav.js?v=10"></script>
   <script src="js/fretboard-renderer.js?v=5"></script>
   <script>
     (function() {
@@ -253,7 +254,8 @@
       var xhr = new XMLHttpRequest();
       xhr.open('GET', 'data/songs.json', true);
       xhr.onreadystatechange = function() {
-        if (xhr.readyState === 4 && xhr.status === 200) {
+        if (xhr.readyState === 4) {
+          if(xhr.status !== 200){grid.innerHTML='<div class="status-message">加载失败，请刷新后重试。</div>';return;}
           try {
             var data = JSON.parse(xhr.responseText);
             songsData = data.songs || [];
@@ -331,6 +333,7 @@
             '</div>' +
           '</div>' +
           '<div class="song-body">' +
+            '<a class="song-external" href="https://chord.cafe/search?q=' + encodeURIComponent(song.title) + '" rel="noopener noreferrer">在和弦间查找曲谱 ↗</a>' +
             '<div class="strumming-pattern">' +
               '<label>扫弦节奏</label>' +
               '<span>' + escapeHtml(song.strumming || '下 下上 上下上') + '</span>' +
@@ -347,6 +350,7 @@
           '</div>';
 
         card.addEventListener('click', function(e) {
+          if(e.target.closest('a')) return;
           // Toggle current card independently (don't close others)
           card.classList.toggle('expanded');
 
