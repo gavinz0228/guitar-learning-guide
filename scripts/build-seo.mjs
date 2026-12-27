@@ -52,7 +52,7 @@ ${sections.join('\n')}
 <section class="detail-card detail-related"><h2>接着学习</h2><div class="detail-actions">${related.map(([url,label])=>button(url,label)).join('')}</div></section>
 </main><footer class="detail-footer"><strong>拾音吉他课</strong><span>一步一步，弹出你的第一首歌。</span>${link('https://chord.cafe','返回和弦间')}</footer>
 <script src="/js/nav.js?v=10" defer></script>
-${hasAudio?'<script src="/js/guitar-audio.js?v=1" defer></script><script src="/js/seo-detail.js?v=1" defer></script>':''}
+${hasAudio?'<script src="/js/guitar-audio.js?v=2" defer></script><script src="/js/seo-detail.js?v=1" defer></script>':''}
 </body></html>`;
 }
 

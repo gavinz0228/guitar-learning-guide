@@ -30,11 +30,12 @@
     const delta=den?0.5*(a-c)/den:0;
     return rate/(index+Math.max(-.5,Math.min(.5,delta)));
   }
-  let ctx,active=[];
+  let ctx,active=[],generation=0;
   async function playFrequencies(freqs,stagger=.04,duration=1.2){
+    stop();const token=generation;
     if(!ctx){const Audio=root.AudioContext||root.webkitAudioContext;if(!Audio)throw new Error('AudioContext unavailable');ctx=new Audio();}
     if(ctx.state==='suspended')await ctx.resume();
-    stop();
+    if(token!==generation)return false;
     freqs.forEach((freq,i)=>{
       const t=ctx.currentTime+i*stagger,osc=ctx.createOscillator(),gain=ctx.createGain();
       // A gentle reference tone, not a recording or instrument sample.
@@ -45,6 +46,6 @@
       osc.onended=()=>{active=active.filter(o=>o!==osc);osc.disconnect();gain.disconnect();};
     });
   }
-  function stop(){for(const osc of active){try{osc.stop();}catch{}}active=[];}
+  function stop(){generation++;for(const osc of active){try{osc.stop();}catch{}}active=[];}
   root.GuitarAudio={strings,chordFrequencies,cents,detectPitch,playFrequencies,stop};
 })(typeof globalThis!=='undefined'?globalThis:window);
