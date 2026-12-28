@@ -8,6 +8,7 @@
   <link rel="canonical" href="https://guitar.chord.cafe/">
   <meta name="description" content="零基础学吉他，从调音、常用和弦和节奏练习开始，按学习路线一步步弹唱完整歌曲。拾音吉他课提供免费指法图、分级练习曲、节拍器和音名小游戏。">
   <link rel="stylesheet" href="css/style.css?v=14">
+  <link rel="stylesheet" href="css/studio.css?v=1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
@@ -16,42 +17,44 @@
   <main>
     <section class="home-hero">
       <div class="home-hero__copy">
-        <span class="eyebrow"><span></span> 专为零基础学习者设计</span>
-        <h1>学吉他，<br><em>从一首喜欢的歌开始。</em></h1>
-        <p class="home-hero__lead">不用先啃完乐理，也不用一次练很久。每天 15 分钟，认识几个和弦，跟着节拍慢慢弹出你的第一首歌。</p>
+        <span class="eyebrow"><span></span> 你的口袋吉他教室</span>
+        <h1>学吉他，<br>从<span class="hero-accent">第一声</span><br class="hero-break">开始。</h1>
+        <p class="home-hero__lead">不用懂乐理，也不必每天练很久。每天 15 分钟，从调音到和弦、节奏，一步步弹出自己的音乐。</p>
         <div class="home-actions">
-          <a class="btn btn-primary btn-large" href="beginner.html">开始第一周练习 <span>→</span></a>
-          <a class="text-link" href="practice-center.html">进入我的练习 →</a>
+          <a class="btn btn-primary btn-large" id="homeResume" href="beginner.html">开始第 1 天 <span>↗</span></a>
+          <a class="text-link" href="tuner.html">先给吉他调音 →</a>
         </div>
         <ul class="hero-promises" aria-label="课程特点">
-          <li><span>✓</span> 完全免费</li>
-          <li><span>✓</span> 无需注册</li>
-          <li><span>✓</span> 手机也能学</li>
+          <li><span>✓</span> 完全免费</li><li><span>✓</span> 无需注册</li><li><span>✓</span> 手机也能学</li>
         </ul>
       </div>
-
-      <div class="lesson-preview" aria-label="今日练习预览">
-        <div class="preview-top">
-          <span class="preview-label">今日 15 分钟</span>
-          <span class="preview-count">第 3 天示例</span>
+      <aside class="lesson-preview">
+        <div class="preview-top"><span class="preview-label">你的学习计划</span><span class="preview-count" id="homeDay">第 1 / 14 天</span></div>
+        <div class="studio-progress" aria-label="入门课进度">
+          <div><strong id="homeProgressCount">0<span> / 14</span></strong><small>已完成课程</small></div>
+          <progress id="homeProgress" max="14" value="0" aria-label="已完成课程"></progress>
         </div>
-        <div class="chord-visual" aria-hidden="true">
-          <div class="chord-name">Em</div>
-          <div class="mini-fretboard">
-            <i></i><i></i><i></i><i></i><i></i>
-            <b style="--x:2;--y:2">2</b>
-            <b style="--x:3;--y:2">3</b>
-          </div>
-        </div>
-        <div class="preview-copy">
-          <small>今天的目标</small>
-          <h2>认识你的第一个和弦</h2>
-          <p>先慢慢按准，再轻轻拨响每根琴弦。</p>
-        </div>
-        <div class="progress-line"><span></span></div>
-        <div class="preview-footer"><span>约 15 分钟</span><strong>14 天课程</strong></div>
-      </div>
+        <a href="/lesson/day-3/" class="studio-chord-card" aria-label="第 3 天示例：E 小和弦">
+          <div class="studio-chord-copy"><small>第 3 天 · 课程示例</small><strong>Em</strong><span>你的第一个和弦</span><b>查看指法 ↗</b></div>
+          <svg role="img" aria-label="Em：5弦2品、4弦2品，其余空弦" viewBox="0 0 160 164" class="studio-fretboard">
+            <g stroke="#b5aa99" stroke-width="1.5"><path d="M22 27V151M45 27V151M68 27V151M91 27V151M114 27V151M137 27V151M22 68H137M22 110H137M22 151H137"/></g>
+            <path d="M20 27H139" stroke="#453d30" stroke-width="5" stroke-linecap="round"/>
+            <g fill="none" stroke="#686254" stroke-width="1.7"><circle cx="22" cy="14" r="4"/><circle cx="91" cy="14" r="4"/><circle cx="114" cy="14" r="4"/><circle cx="137" cy="14" r="4"/></g>
+            <g fill="#ba4829"><circle cx="45" cy="89" r="10"/><circle cx="68" cy="89" r="10"/></g>
+            <g fill="#fff" font-size="10" font-family="system-ui,sans-serif" font-weight="700" text-anchor="middle"><text x="45" y="93">2</text><text x="68" y="93">3</text></g>
+            <g fill="#625b50" font-size="9" text-anchor="middle"><text x="22" y="163">6</text><text x="45" y="163">5</text><text x="68" y="163">4</text><text x="91" y="163">3</text><text x="114" y="163">2</text><text x="137" y="163">1</text></g>
+          </svg>
+        </a>
+        <div class="studio-preview-footer"><span>每课约 15 分钟</span><a href="practice-center.html">我的练习 →</a></div>
+      </aside>
     </section>
+
+    <nav class="studio-quick" aria-label="快速开始">
+      <a href="tuner.html"><span aria-hidden="true">♯</span><div><strong>调音</strong><small>标准六弦</small></div><b>↗</b></a>
+      <a href="trainer.html"><span aria-hidden="true">⇄</span><div><strong>和弦挑战</strong><small>实时识别</small></div><b>↗</b></a>
+      <a href="practice-tools.html#metronomeCard"><span aria-hidden="true">♩</span><div><strong>节拍器</strong><small>跟上节奏</small></div><b>↗</b></a>
+      <a href="chords.html"><span aria-hidden="true">C</span><div><strong>和弦图鉴</strong><small>随时查指法</small></div><b>↗</b></a>
+    </nav>
 
     <section class="beginner-strip">
       <div><strong>不知道从哪开始？</strong><span>跟着这条路线走就好，我们已经替你排好了顺序。</span></div>
@@ -134,5 +137,7 @@
   </main>
   <footer class="footer home-footer"><strong>拾音吉他课</strong><p>给每一位刚拿起吉他的你。</p><a href="https://chord.cafe/">和弦间 ↗</a><span>© 2026</span></footer>
   <script src="js/nav.js?v=10"></script>
+  <script src="js/progress.js?v=1"></script>
+  <script src="js/home-studio.js?v=1"></script>
 </body>
 </html>
