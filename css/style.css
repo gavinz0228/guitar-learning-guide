@@ -939,3 +939,39 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid #
   .chord-visual .chord-name {font-size:3.25rem}
   .home-hero h1 {overflow-wrap:anywhere}
 }
+
+/* Companion website: visible in the header at every screen size. */
+.main-nav .nav-cafe-desktop,.main-nav .nav-cafe-mobile {
+  color:#34543b;background:#e6eee2;border:1px solid #c4d3c1;
+  border-radius:10px;font-weight:750;text-decoration:none;white-space:nowrap;
+}
+.main-nav .nav-cafe-desktop:hover,.main-nav .nav-cafe-mobile:hover {
+  background:#d6e6d2;color:#263d2e;
+}
+.main-nav .nav-cafe-mobile{display:none}
+.main-nav .nav-cafe-desktop:focus-visible,.main-nav .nav-cafe-mobile:focus-visible,.cafe-footer-link:focus-visible,.cafe-context-link:focus-visible{outline:3px solid #ba4829;outline-offset:3px}
+.cafe-footer-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.25rem .45rem;font-weight:700;text-underline-offset:4px;color:#9e3c24}
+.footer:not(.home-footer) .cafe-footer-link{color:#9e3c24}
+.home-footer .cafe-footer-link,.detail-footer .cafe-footer-link{color:#ffd9c5}
+.cafe-context-link{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:.5rem .85rem;gap:.4rem;border:1px solid #bacdba;border-radius:12px;background:#e6eee2;color:#30533c;font-size:.88rem;font-weight:750;text-decoration:none;white-space:normal}
+.cafe-context-link:hover{background:#d7e6d4;border-color:#9bb49b}
+.cafe-context-note{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.6rem 1rem;margin:.7rem 0 1.2rem;padding:0 1rem;font-size:.9rem;color:#5e594f}
+.cafe-context-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem}
+.home-page .resource-grid .cafe-resource{grid-column:1/-1;background:#e6eee2;border-color:#c4d3c1}
+.home-page .resource-grid .cafe-resource>span{background:#365843;color:#fff9ec}
+@media (min-width:901px) and (max-width:1160px){
+  .main-nav .nav-container{gap:.65rem}.main-nav .nav-links{gap:.1rem}
+  .main-nav .nav-link{padding:.48rem .55rem;font-size:.8rem}
+  .main-nav .nav-cta{padding:.58rem .75rem;white-space:nowrap;font-size:.78rem}
+}
+@media(max-width:900px){
+  .main-nav .nav-cafe-desktop{display:none}
+  .main-nav .nav-cafe-mobile{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.4rem .55rem;font-size:.8rem;margin-left:auto}
+}
+@media(max-width:380px){
+  .main-nav .nav-container{gap:.3rem}
+  .main-nav .nav-brand{gap:.35rem;font-size:.86rem}
+  .main-nav .brand-mark{width:31px;height:31px;font-size:1rem}
+  .main-nav .nav-mobile-toggle{padding:.45rem .55rem;font-size:.79rem}
+  .main-nav .nav-cafe-mobile{padding:.4rem .38rem;font-size:.75rem}
+}

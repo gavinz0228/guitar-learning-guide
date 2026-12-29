@@ -29,6 +29,15 @@
     return a;
   }
 
+  function chordCafeLink(className) {
+    var a = document.createElement('a');
+    a.href = 'https://chord.cafe/';
+    a.className = className;
+    a.textContent = '和弦间 ↗';
+    a.setAttribute('aria-label', '和弦间：查找吉他曲谱（外部网站）');
+    return a;
+  }
+
   function createNav() {
     var file = window.location.pathname.split('/').pop() || 'index.html';
     var current = file.replace('.html', '');
@@ -64,6 +73,7 @@
     more.forEach(function (item) { menu.appendChild(link(item, current)); });
     dropdown.appendChild(menu);
     links.appendChild(dropdown);
+    links.appendChild(chordCafeLink('nav-link nav-cafe-desktop'));
 
     var start = document.createElement('a');
     start.href = '/beginner';
@@ -86,6 +96,7 @@
     document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(links.classList.contains('mobile-open')){setMobile(false);mobileToggle.focus();}else dropdown.open=false;}});
     document.addEventListener('click',function(e){if(!nav.contains(e.target)){if(links.classList.contains('mobile-open'))setMobile(false);dropdown.open=false;}});
     container.appendChild(brand);
+    container.appendChild(chordCafeLink('nav-cafe-mobile'));
     container.appendChild(mobileToggle);
     container.appendChild(links);
     container.appendChild(start);

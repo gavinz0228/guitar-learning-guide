@@ -63,12 +63,33 @@ try {
     assert.equal((html.match(/<h1>/g)||[]).length,1,'one visible H1');
     assert.ok(html.includes('BreadcrumbList'));
     assert.ok(html.includes('detail-card'),'substantial static content');
-    assert.ok(html.includes('/css/style.css?v=14'));
-    assert.ok(html.includes('/js/nav.js?v=10'));
+    assert.ok(html.includes('/css/style.css?v=15'));
+    assert.ok(html.includes('/js/nav.js?v=11'));
     for(const attr of html.matchAll(/(?:href|src)="(\/[^"]+)"/g)){
       assert.ok(fs.existsSync(outputFile(attr[1])),url+' broken link '+attr[1]);
     }
   }
+  // Every deployed page has a visible, crawlable companion footer link.
+  const allHtml=[];
+  function collect(dir){
+    for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+      const p=path.join(dir,entry.name);
+      if(entry.isDirectory())collect(p);
+      else if(entry.name.endsWith('.html'))allHtml.push(p);
+    }
+  }
+  collect(dist);
+  for(const file of allHtml){
+    const html=fs.readFileSync(file,'utf8');
+    const footer=html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0];
+    assert.ok(footer,file+' footer missing');
+    assert.equal((footer.match(/href="https:\/\/chord\.cafe\/"/g)||[]).length,1,file+' unique footer link');
+    assert.ok(footer.includes('和弦间 Chord Cafe · 吉他曲谱'));
+    assert.ok(html.includes('js/nav.js?v=11'));
+  }
+  assert.ok(allHtml.length>=75);
+  assert.ok(fs.readFileSync(outputFile('/'),'utf8').includes('cafe-resource'));
+  assert.ok(fs.readFileSync(outputFile('/songs'),'utf8').includes('去和弦间找谱'));
   const sampleChord=fs.readFileSync(outputFile('/chord/f/'),'utf8');
   assert.ok(sampleChord.includes('1 · 3 · 3 · 2 · 1 · 1'),'verified F chord shape');
   assert.ok(sampleChord.includes('<svg class="detail-chord-svg"'));
