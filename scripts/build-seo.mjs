@@ -95,7 +95,7 @@ function chordPage(chord,chords) {
       articleSection('练习这个和弦',list(['先轻轻放置手指；靠近品丝但不要按在品丝上。不要用蛮力。','从允许弹响的最低音弦开始，逐根拨弦检查清晰度。'+(muted.length?'暂时避开不弹的低音弦。':''),'打开 60 BPM 节拍器，每拍轻扫一次；稳定后尝试每四拍换到另一个和弦。'])+'<div class="detail-actions">'+button('/tuner','先调音')+button('/practice-tools','打开节拍器')+button('/trainer','打开和弦训练')+'</div>'),
       articleSection('常见和弦进行','<p>下列是通用和弦连接练习，不对应某首歌曲。每个和弦弹四拍即可。</p>'+progressionLinks)
     ],
-    related:[...relatedNames.map(n=>[chordUrl(n),n+' 和弦']),['/chords','查看全部和弦'],['/beginner','14 天入门课']], hasAudio:true
+    related:[...relatedNames.map(n=>[chordUrl(n),n+' 和弦']),['/chords','查看全部和弦'],['/beginner','14 天入门课'],['https://chord.cafe/','和弦间 · 查找曲谱 ↗']], hasAudio:true
   });
 }
 
@@ -186,9 +186,9 @@ const lessonTools={
   9:[[chordUrl('G'),'G 指法'],['/trainer','练习转换']],
   10:[['/trainer','四和弦训练'],['/practice-center','练习记录']],
   11:[['/visual-lessons','扫弦动画'],['/practice-tools','节奏工具']],
-  12:[['/practice-tools','节奏练习'],['/trainer','和弦训练']],
+  12:[['/practice-tools','节奏练习'],['/trainer','和弦训练'],['https://chord.cafe/','和弦间 · 找谱弹唱 ↗']],
   13:[['/practice-tools','音名游戏'],[scaleUrl('major'),'C 大调音阶']],
-  14:[['/practice-center','查看学习记录'],['/roadmap','后续学习路线']]
+  14:[['/practice-center','查看学习记录'],['/roadmap','后续学习路线'],['https://chord.cafe/','和弦间 · 查找曲谱 ↗']]
 };
 
 export function readLessons(html) {
@@ -220,6 +220,21 @@ function lessonPage(l,lessons) {
   });
 }
 
+// Keep the cross-site footer link in the built HTML, even without JavaScript.
+const cafeFooterLink='<a class="cafe-footer-link" href="https://chord.cafe/">和弦间 Chord Cafe · 吉他曲谱 ↗</a>';
+export function withSiteLinks(html) {
+  html=html.replace(/css\/style\.css\?v=14/g,'css/style.css?v=15')
+           .replace(/js\/nav\.js\?v=10/g,'js/nav.js?v=11');
+  const footerPattern=/<footer\b[^>]*>[\s\S]*?<\/footer>/i;
+  if(footerPattern.test(html)) {
+    return html.replace(footerPattern,footer=>{
+      const old=/<a\b[^>]*href=["']https:\/\/chord\.cafe\/?["'][^>]*>[\s\S]*?<\/a>/i;
+      return old.test(footer)?footer.replace(old,cafeFooterLink):footer.replace(/<\/footer>/i,cafeFooterLink+'</footer>');
+    });
+  }
+  return html.replace(/<\/body>/i,'<footer class="footer">'+cafeFooterLink+'</footer></body>');
+}
+
 function copyPublicTree(source,target,extensions=/\.(?:js|mjs|css|json|svg|png|jpe?g|webp|woff2?)$/i){
   if(!fs.existsSync(source))return;
   fs.mkdirSync(target,{recursive:true});
@@ -249,13 +264,16 @@ export function build({root=ROOT,out=path.join(root,'dist')}={}){
   if(!baseUrls.length)throw new Error('Base sitemap must contain URLs');
   fs.rmSync(out,{recursive:true,force:true});
   fs.mkdirSync(out,{recursive:true});
-  for(const e of fs.readdirSync(root,{withFileTypes:true}))if(e.isFile()&&(/\.html$/.test(e.name)||['robots.txt','favicon.ico','manifest.webmanifest'].includes(e.name)))fs.copyFileSync(path.join(root,e.name),path.join(out,e.name));
+  for(const e of fs.readdirSync(root,{withFileTypes:true}))if(e.isFile()){
+    if(/\.html$/.test(e.name))fs.writeFileSync(path.join(out,e.name),withSiteLinks(fs.readFileSync(path.join(root,e.name),'utf8')));
+    else if(['robots.txt','favicon.ico','manifest.webmanifest'].includes(e.name))fs.copyFileSync(path.join(root,e.name),path.join(out,e.name));
+  }
   for(const dir of ['css','js','data'])copyPublicTree(path.join(root,dir),path.join(out,dir));
   copyPublicTree(path.join(root,'licenses'),path.join(out,'licenses'),/\.(?:txt|md)$/i);
   for(const [url,body] of pages){
     const target=path.join(out,url.slice(1),'index.html');
     fs.mkdirSync(path.dirname(target),{recursive:true});
-    fs.writeFileSync(target,body);
+    fs.writeFileSync(target,withSiteLinks(body));
   }
   fs.writeFileSync(path.join(out,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+sitemapUrls.map(u=>'  <url><loc>'+escape(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
   return {chords:chords.length,scales:scales.length,lessons:lessons.length,sitemap:sitemapUrls.length,pages:pages.map(([u])=>u),out};
