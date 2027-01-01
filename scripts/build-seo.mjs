@@ -11,7 +11,7 @@ const slug = name => name.toLowerCase().replace(/#/g,'-sharp').replace(/[^a-z0-9
 const chordUrl = name => '/chord/'+slug(name)+'/';
 const scaleUrl = id => '/scale/'+id+'/';
 const lessonUrl = day => '/lesson/day-'+day+'/';
-const chordCategory = {major:['大三和弦','1 · 3 · 5'],minor:['小三和弦','1 · ♭3 · 5'],dom7:['属七和弦','1 · 3 · 5 · ♭7'],maj7:['大七和弦','1 · 3 · 5 · 7'],minor7:['小七和弦','1 · ♭3 · 5 · ♭7']};
+const chordCategory = {major:['大三和弦','1 · 3 · 5'],minor:['小三和弦','1 · ♭3 · 5'],dom7:['属七和弦','1 · 3 · 5 · ♭7'],maj7:['大七和弦','1 · 3 · 5 · 7'],minor7:['小七和弦','1 · ♭3 · 5 · ♭7'],sus4:['挂四和弦','1 · 4 · 5'],dom9:['属九和弦','1 · 3 · 5 · ♭7 · 9']};
 const fingers = ['','食指','中指','无名指','小指'];
 const tunings = ['E','A','D','G','B','E'];
 
@@ -248,7 +248,7 @@ function copyPublicTree(source,target,extensions=/\.(?:js|mjs|css|json|svg|png|j
 export function build({root=ROOT,out=path.join(root,'dist')}={}){
   if(path.resolve(root)===path.resolve(out))throw new Error('Refusing to replace repository source directory');
   const chords=JSON.parse(fs.readFileSync(path.join(root,'data/chords.json'),'utf8')).chords;
-  if(chords.length!==24)throw new Error('Expected 24 chord entries');
+  if(!Array.isArray(chords)||!chords.length)throw new Error('Expected non-empty chord catalog');
   const scales=readScaleCatalog(fs.readFileSync(path.join(root,'scales.html'),'utf8'));
   const lessons=readLessons(fs.readFileSync(path.join(root,'beginner.html'),'utf8'));
   const pages=[

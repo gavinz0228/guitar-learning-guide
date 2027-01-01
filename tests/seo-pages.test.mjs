@@ -35,8 +35,8 @@ try {
   }
   const result=build({root,out:path.join(temp,'dist')});
   const dist=result.out;
-  assert.equal(result.pages.length,61);
-  assert.equal(result.chords,24);
+  assert.equal(result.pages.length,67);
+  assert.equal(result.chords,30);
   const sitemap=fs.readFileSync(path.join(dist,'sitemap.xml'),'utf8');
   const sitemapUrls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
   assert.equal(new Set(sitemapUrls).size,sitemapUrls.length,'unique sitemap URLs');
@@ -90,6 +90,18 @@ try {
   assert.ok(allHtml.length>=75);
   assert.ok(fs.readFileSync(outputFile('/'),'utf8').includes('cafe-resource'));
   assert.ok(fs.readFileSync(outputFile('/songs'),'utf8').includes('去和弦间找谱'));
+  const catalog=JSON.parse(read('data/chords.json')).chords;
+  const names=new Set(catalog.map(c=>c.name));
+  for(const song of JSON.parse(read('data/song-recommendations.json')))for(const name of song.chords){
+    assert.ok(names.has(name),'recommendation chord not taught: '+name);
+    const slug=name.toLowerCase().replace(/#/g,'-sharp');
+    assert.ok(fs.existsSync(outputFile('/chord/'+slug+'/')),'missing detail for '+name);
+  }
+  for(const slug of ['f-sharp','f-sharpm','bm7','dmaj7','gsus4','c9']){
+    const body=fs.readFileSync(outputFile('/chord/'+slug+'/'),'utf8');
+    assert.ok(body.includes('data-detail-freqs'),slug+' audition absent');
+    assert.ok(sitemapUrls.includes('https://guitar.chord.cafe/chord/'+slug+'/'));
+  }
   const sampleChord=fs.readFileSync(outputFile('/chord/f/'),'utf8');
   assert.ok(sampleChord.includes('1 · 3 · 3 · 2 · 1 · 1'),'verified F chord shape');
   assert.ok(sampleChord.includes('<svg class="detail-chord-svg"'));
@@ -104,5 +116,5 @@ try {
   for(const forbidden of ['.git','scripts','tests','wrangler.jsonc','.env','README.md'])assert.ok(!fs.existsSync(path.join(dist,forbidden)),'deployment must not include '+forbidden);
   // Rebuild is repeatable without duplicate sitemap URLs.
   assert.deepEqual(build({root,out:dist}).pages,result.pages);
-  console.log('SEO build: 61 unique, linked static pages; 23 mathematically validated scale diagrams.');
+  console.log('SEO build: 67 unique, linked static pages; 23 mathematically validated scale diagrams.');
 } finally {fs.rmSync(temp,{force:true,recursive:true});}

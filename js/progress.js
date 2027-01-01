@@ -1,7 +1,7 @@
 (function (root) {
   'use strict';
   const KEY = 'picktone-practice-v1', COURSE_KEY = 'beginner-course-v1';
-  const known=['C','D','E','F','G','A','B','Am','Dm','Em','Bm','Fm','Gm','C7','D7','E7','G7','A7','B7','Fmaj7','Cmaj7','Am7','Dm7','Em7'];
+  const known=['C','D','E','F','G','A','B','Am','Dm','Em','Bm','Fm','Gm','C7','D7','E7','G7','A7','B7','Fmaj7','Cmaj7','Am7','Dm7','Em7','F#','F#m','Bm7','Dmaj7','Gsus4','C9'];
   let memory = {sessions:[], mastered:[]};
   let persistent = true, memoryFallback = false;
   const validName = n => typeof n==='string' && /^[A-G](?:#|b)?(?:m(?:aj)?\d*|maj\d*|sus\d+|add\d+|\d+)?$/.test(n) && n.length<=12;
@@ -81,6 +81,7 @@
       return {...song,chords,missing,ready:missing.length===0,matched:chords.length-missing.length};
     }).sort((a,b)=>Number(b.ready)-Number(a.ready)||a.missing.length-b.missing.length||a.difficulty-b.difficulty||b.matched-a.matched||a.title.localeCompare(b.title));
   }
+  function chordUrl(name){return known.includes(name)?'/chord/'+name.toLowerCase().replace(/#/g,'-sharp')+'/':null;}
   function searchUrl(title){return 'https://chord.cafe/search?q='+encodeURIComponent(title);}
-  root.GuitarProgress={read,recordSession,setMastered,getCourseDays,summarize,recommendations,searchUrl,dayKey,known,validName,normalizeSession};
+  root.GuitarProgress={read,recordSession,setMastered,getCourseDays,summarize,recommendations,searchUrl,chordUrl,dayKey,known,validName,normalizeSession};
 })(typeof globalThis!=='undefined'?globalThis:window);

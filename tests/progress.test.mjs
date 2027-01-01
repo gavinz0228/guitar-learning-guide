@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 const map=new Map();
 globalThis.localStorage={getItem:key=>map.has(key)?map.get(key):null,setItem:(key,value)=>map.set(key,String(value))};
 await import('../js/progress.js');
@@ -15,6 +16,11 @@ assert.equal(s.totalSeconds,95);assert.equal(s.todaySeconds,30);assert.equal(s.s
 assert.deepEqual(s.course,[1,2]);assert.deepEqual(s.mastered,['Em','Am']);assert.equal(s.chordStats.Em.estimatedAttempts,3);assert.equal(s.chordStats.Em.estimatedCorrect,2);assert.equal(s.chordStats.Em.manualCorrect,2);
 const ranked=p.recommendations([{title:'One',difficulty:1,chords:['C','G','Am']},{title:'Two',difficulty:2,chords:['Em','Am']},{title:'Three',difficulty:1,chords:['C','Am']}],s.mastered);
 assert.deepEqual(ranked.map(r=>r.title),['Two','Three','One']);assert.deepEqual(ranked[1].missing,['C']);
+assert.deepEqual(new Set(p.known),new Set(JSON.parse(fs.readFileSync('data/chords.json','utf8')).chords.map(c=>c.name)));
+assert.equal(p.chordUrl('F#'),'/chord/f-sharp/');
+assert.equal(p.chordUrl('F#m'),'/chord/f-sharpm/');
+assert.equal(p.chordUrl('F##'),null);
+for(const song of JSON.parse(fs.readFileSync('data/song-recommendations.json','utf8')))for(const name of song.chords){assert.ok(p.chordUrl(name),'missing practice link: '+name);}
 assert.equal(p.searchUrl('晴天'),'https://chord.cafe/search?q=%E6%99%B4%E5%A4%A9');
 assert.equal(p.setMastered('<script>',true),false);p.setMastered('Em',false);
 assert.deepEqual(p.read().mastered,['Am']);
