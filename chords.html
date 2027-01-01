@@ -6,7 +6,7 @@
   <link rel="icon" href="data:,">
   <title>和弦库 | 吉他学习指南</title>
   <link rel="canonical" href="https://guitar.chord.cafe/chords">
-  <meta name="description" content="完整的吉他和弦库，包含常用24个和弦的按法、音组成和指板图">
+  <meta name="description" content="完整的吉他和弦库，包含常用30个和弦的按法、音组成和指板图">
   <link rel="stylesheet" href="css/style.css?v=14">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -202,12 +202,12 @@
       <span class="section-tag">入门必学</span>
       <h1 class="page-title">和弦<span>库</span></h1>
       <p class="section-desc">
-        完整24个常用和弦，涵盖按法、音组成、常用进行和学习技巧
+        30 个常用和弦，涵盖按法、音组成、常用进行和学习技巧
       </p>
     </div>
 
     <div class="cafe-context-note"><span>学会了几个和弦？用喜欢的歌曲巩固指法。</span><a class="cafe-context-link" href="https://chord.cafe/">和弦间 · 查找曲谱 ↗</a></div>
-    <div class="chord-search"><label for="chordSearch">查和弦</label><input id="chordSearch" type="search" placeholder="例如：C、Am、Fmaj7"><p id="chordCount" role="status">24 个和弦</p></div>
+    <div class="chord-search"><label for="chordSearch">查和弦</label><input id="chordSearch" type="search" placeholder="例如：C、Am、F#m"><p id="chordCount" role="status">30 个和弦</p></div>
     <!-- Filter Tabs -->
     <div class="filter-tabs" id="filterTabs">
       <button class="filter-tab active" data-filter="all">全部</button>
@@ -216,6 +216,7 @@
       <button class="filter-tab" data-filter="dom7">属七和弦</button>
       <button class="filter-tab" data-filter="maj7">大七和弦</button>
       <button class="filter-tab" data-filter="minor7">小七和弦</button>
+      <button class="filter-tab" data-filter="extended">挂留 / 九和弦</button>
     </div>
 
     <!-- Chord Grid -->
@@ -283,6 +284,7 @@
               if (currentFilter === 'dom7') return c.category === 'dom7';
               if (currentFilter === 'maj7') return c.category === 'maj7';
               if (currentFilter === 'minor7') return c.category === 'minor7';
+              if (currentFilter === 'extended') return c.category === 'sus4' || c.category === 'dom9';
               return true;
             });
 
@@ -312,7 +314,9 @@
           'minor': '小三和弦', 
           'dom7': '属七和弦',
           'maj7': '大七和弦',
-          'minor7': '小七和弦'
+          'minor7': '小七和弦',
+          'sus4': '挂四和弦',
+          'dom9': '属九和弦'
         }[chord.category] || chord.category;
 
         card.innerHTML = 
@@ -328,7 +332,7 @@
               '<div class="chord-diagram-holder"></div>' +
               '<div class="chord-fingers"><div>6弦 → 1弦</div><div>' +
                 chord.frets.map(function(f) { return f < 0 ? 'X' : f; }).join(' · ') +
-              '</div><div>× 不弹 · ○ 空弦</div><div class="chord-preview-actions"><button class="chord-listen" type="button">▶ 试听</button><button class="chord-expand" type="button" aria-expanded="false">查看技巧 ↓</button><a class="chord-link" href="/chord/' + encodeURIComponent(chord.name.toLowerCase()) + '/">详细指法 ↗</a></div></div>' +
+              '</div><div>× 不弹 · ○ 空弦</div><div class="chord-preview-actions"><button class="chord-listen" type="button">▶ 试听</button><button class="chord-expand" type="button" aria-expanded="false">查看技巧 ↓</button><a class="chord-link" href="/chord/' + chord.name.toLowerCase().replace(/#/g, '-sharp') + '/">详细指法 ↗</a></div></div>' +
             '</div>' +
           '</div>' +
           '<div class="chord-details">' +

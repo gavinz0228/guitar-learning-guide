@@ -1570,6 +1570,388 @@
           "color": "#c04e2c"
         }
       ]
+    },
+    {
+      "name": "F#",
+      "fullName": "F-sharp Major",
+      "category": "major",
+      "frets": [
+        2,
+        4,
+        4,
+        3,
+        2,
+        2
+      ],
+      "fingers": [
+        1,
+        3,
+        4,
+        2,
+        1,
+        1
+      ],
+      "notes": [
+        "F#",
+        "A#",
+        "C#"
+      ],
+      "difficulty": 4,
+      "commonProgressions": [
+        "F#-B"
+      ],
+      "tips": "食指横按2品，中指3弦3品，无名指5弦4品，小指4弦4品。与完整 F 指法相同，整体上移一品。逐根检查是否有闷音。",
+      "fretboardNotes": [
+        {
+          "string": 0,
+          "fret": 2,
+          "label": "R",
+          "color": "#c04e2c"
+        },
+        {
+          "string": 1,
+          "fret": 4,
+          "label": "5",
+          "color": "#178478"
+        },
+        {
+          "string": 2,
+          "fret": 4,
+          "label": "R",
+          "color": "#c04e2c"
+        },
+        {
+          "string": 3,
+          "fret": 3,
+          "label": "3",
+          "color": "#457b9d"
+        },
+        {
+          "string": 4,
+          "fret": 2,
+          "label": "5",
+          "color": "#178478"
+        },
+        {
+          "string": 5,
+          "fret": 2,
+          "label": "R",
+          "color": "#c04e2c"
+        }
+      ]
+    },
+    {
+      "name": "F#m",
+      "fullName": "F-sharp Minor",
+      "category": "minor",
+      "frets": [
+        2,
+        4,
+        4,
+        2,
+        2,
+        2
+      ],
+      "fingers": [
+        1,
+        3,
+        4,
+        1,
+        1,
+        1
+      ],
+      "notes": [
+        "F#",
+        "A",
+        "C#"
+      ],
+      "difficulty": 4,
+      "commonProgressions": [
+        "F#m-A"
+      ],
+      "tips": "食指横按2品，无名指5弦4品，小指4弦4品。与 F# 大三和弦相比，3弦从3品降到2品。",
+      "fretboardNotes": [
+        {
+          "string": 0,
+          "fret": 2,
+          "label": "R",
+          "color": "#c04e2c"
+        },
+        {
+          "string": 1,
+          "fret": 4,
+          "label": "5",
+          "color": "#178478"
+        },
+        {
+          "string": 2,
+          "fret": 4,
+          "label": "R",
+          "color": "#c04e2c"
+        },
+        {
+          "string": 3,
+          "fret": 2,
+          "label": "♭3",
+          "color": "#457b9d"
+        },
+        {
+          "string": 4,
+          "fret": 2,
+          "label": "5",
+          "color": "#178478"
+        },
+        {
+          "string": 5,
+          "fret": 2,
+          "label": "R",
+          "color": "#c04e2c"
+        }
+      ]
+    },
+    {
+      "name": "Bm7",
+      "fullName": "B Minor 7th",
+      "category": "minor7",
+      "frets": [
+        -1,
+        2,
+        4,
+        2,
+        3,
+        2
+      ],
+      "fingers": [
+        0,
+        1,
+        3,
+        1,
+        2,
+        1
+      ],
+      "notes": [
+        "B",
+        "D",
+        "F#",
+        "A"
+      ],
+      "difficulty": 4,
+      "commonProgressions": [
+        "Bm7-E7-A"
+      ],
+      "tips": "食指从5弦横按到1弦2品，无名指4弦4品，中指2弦3品；不要弹6弦。与 Bm 相比，3弦降到2品形成小七度。",
+      "fretboardNotes": [
+        {
+          "string": 1,
+          "fret": 2,
+          "label": "R",
+          "color": "#c04e2c"
+        },
+        {
+          "string": 2,
+          "fret": 4,
+          "label": "5",
+          "color": "#178478"
+        },
+        {
+          "string": 3,
+          "fret": 2,
+          "label": "♭7",
+          "color": "#7056a0"
+        },
+        {
+          "string": 4,
+          "fret": 3,
+          "label": "♭3",
+          "color": "#457b9d"
+        },
+        {
+          "string": 5,
+          "fret": 2,
+          "label": "5",
+          "color": "#178478"
+        }
+      ]
+    },
+    {
+      "name": "Dmaj7",
+      "fullName": "D Major 7th",
+      "category": "maj7",
+      "frets": [
+        -1,
+        -1,
+        0,
+        2,
+        2,
+        2
+      ],
+      "fingers": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "notes": [
+        "D",
+        "F#",
+        "A",
+        "C#"
+      ],
+      "difficulty": 2,
+      "commonProgressions": [
+        "Dmaj7-Bm7"
+      ],
+      "tips": "从4弦空弦 D 开始弹，食指小横按3、2、1弦2品，保持4弦清晰；不弹6、5弦。",
+      "fretboardNotes": [
+        {
+          "string": 2,
+          "fret": 0,
+          "label": "R",
+          "color": "#c04e2c"
+        },
+        {
+          "string": 3,
+          "fret": 2,
+          "label": "5",
+          "color": "#178478"
+        },
+        {
+          "string": 4,
+          "fret": 2,
+          "label": "7",
+          "color": "#7056a0"
+        },
+        {
+          "string": 5,
+          "fret": 2,
+          "label": "3",
+          "color": "#457b9d"
+        }
+      ]
+    },
+    {
+      "name": "Gsus4",
+      "fullName": "G Suspended 4th",
+      "category": "sus4",
+      "frets": [
+        3,
+        -1,
+        0,
+        0,
+        1,
+        3
+      ],
+      "fingers": [
+        2,
+        0,
+        0,
+        0,
+        1,
+        3
+      ],
+      "notes": [
+        "G",
+        "C",
+        "D"
+      ],
+      "difficulty": 2,
+      "commonProgressions": [
+        "Gsus4-G"
+      ],
+      "tips": "中指6弦3品、食指2弦1品、无名指1弦3品；5弦不弹，可用中指轻碰消音，4、3弦保持空弦。四度 C 取代了 G 大三和弦中的三度 B。",
+      "fretboardNotes": [
+        {
+          "string": 0,
+          "fret": 3,
+          "label": "R",
+          "color": "#c04e2c"
+        },
+        {
+          "string": 2,
+          "fret": 0,
+          "label": "5",
+          "color": "#178478"
+        },
+        {
+          "string": 3,
+          "fret": 0,
+          "label": "R",
+          "color": "#c04e2c"
+        },
+        {
+          "string": 4,
+          "fret": 1,
+          "label": "4",
+          "color": "#457b9d"
+        },
+        {
+          "string": 5,
+          "fret": 3,
+          "label": "R",
+          "color": "#c04e2c"
+        }
+      ]
+    },
+    {
+      "name": "C9",
+      "fullName": "C Dominant 9th",
+      "category": "dom9",
+      "frets": [
+        -1,
+        3,
+        2,
+        3,
+        3,
+        -1
+      ],
+      "fingers": [
+        0,
+        2,
+        1,
+        3,
+        4,
+        0
+      ],
+      "notes": [
+        "C",
+        "E",
+        "G",
+        "Bb",
+        "D"
+      ],
+      "difficulty": 3,
+      "commonProgressions": [
+        "C9-F"
+      ],
+      "tips": "中指5弦3品、食指4弦2品、无名指3弦3品、小指2弦3品。只弹5至2弦；此常见指法省略五音 G，保留根音、三音、小七度和九度。C9 含 B♭，与不含七度的 Cadd9 不同。",
+      "fretboardNotes": [
+        {
+          "string": 1,
+          "fret": 3,
+          "label": "R",
+          "color": "#c04e2c"
+        },
+        {
+          "string": 2,
+          "fret": 2,
+          "label": "3",
+          "color": "#457b9d"
+        },
+        {
+          "string": 3,
+          "fret": 3,
+          "label": "♭7",
+          "color": "#7056a0"
+        },
+        {
+          "string": 4,
+          "fret": 3,
+          "label": "9",
+          "color": "#a76126"
+        }
+      ]
     }
   ]
 }

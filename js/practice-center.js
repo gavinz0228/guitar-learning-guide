@@ -26,7 +26,7 @@
       label.append(box,node('span','',name));card.append(label);
       card.append(node('small','',stat.estimatedAttempts?'麦克风估计 '+stat.estimatedCorrect+'/'+stat.estimatedAttempts+' 次':'还没有麦克风练习'));
       if(stat.manualAttempts)card.append(node('small','', '手动自评 '+stat.manualCorrect+'/'+stat.manualAttempts+' 次'));
-      if(g.known.includes(name)){const link=node('a','', '指法与构成 →');link.href='/chord/'+name.toLowerCase()+'/';card.append(link);}else card.append(node('small','','进阶和弦 · 暂无本地详情'));return card;}));
+      if(g.chordUrl(name)){const link=node('a','', '指法与构成 →');link.href=g.chordUrl(name);card.append(link);}else card.append(node('small','','进阶和弦 · 暂无本地详情'));return card;}));
     if(focused)Array.from(grid.querySelectorAll('input')).find(b=>b.dataset.chord===focused)?.focus();
     const weaker=Object.entries(s.chordStats).filter(([,x])=>x.estimatedAttempts>=3).sort((a,b)=>a[1].estimatedCorrect/a[1].estimatedAttempts-b[1].estimatedCorrect/b[1].estimatedAttempts).find(([,x])=>x.estimatedCorrect/x.estimatedAttempts<.8);
     set('weakHint',weaker?'建议再练 '+weaker[0]+'：最近麦克风估计匹配率偏低（单凭声音不能判断全部指法问题）。':'完成几轮和弦检测后，这里会出现针对性的练习建议。');
@@ -39,7 +39,7 @@
       const e=node('article','song-rec'),b=node('span',r.ready?'ready':'',r.ready?'✓ 已标记所有所需和弦':'再练 '+r.missing.length+' 个和弦');
       e.append(b,node('h3','',r.title),node('p','',r.artist+' · 难度 '+'★'.repeat(Math.max(1,Math.min(5,r.difficulty||1)))),node('p','', '已掌握 '+r.matched+' / '+r.chords.length+(r.missing.length?' · 待练 '+r.missing.join('、'):'')));
       const a=node('a','','到和弦间查谱 ↗');a.href=g.searchUrl(r.title);a.rel='noopener noreferrer';e.append(a);
-      if(r.missing.length){const t=node('a','','练下一个和弦 →');t.href='/chords?q='+encodeURIComponent(r.missing[0]);e.append(t);}return e;
+      if(r.missing.length){const next=r.missing.find(name=>g.chordUrl(name));if(next){const t=node('a','','练 '+next+' 和弦 →');t.href=g.chordUrl(next);e.append(t);}else{e.append(node('small','','这些进阶和弦暂未收录指法。'));}}return e;
     }):[node('p','help-text','暂时无法匹配曲目。')]));
   }
   function activeSeconds(){return Math.floor((elapsed+(start===null?0:Math.max(0,performance.now()-start)))/1000);}
